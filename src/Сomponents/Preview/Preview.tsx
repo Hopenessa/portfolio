@@ -8,6 +8,7 @@ import {
     PreviewImage,
     PreviewSection,
     LinkButton,
+    PreviewActions,
 } from "./Preview.styles.ts";
 import Avatar from "../../assets/images/avatar.svg";
 import {Frame} from "../sprites/Frame.tsx";
@@ -42,9 +43,12 @@ export default function Preview(): JSX.Element {
                             </PreviewLabel>
                             <PreviewName>Hopenessa</PreviewName>
                             <PreviewText>
-                                I build custom websites for creatives, independent professionals, and small businesses — from personal portfolios to business websites. I can create an original design from scratch or bring your existing design to life, building responsive websites that showcase your work and help clients get in touch.
+                                Custom websites for creatives, independent professionals, and small businesses. Original design and responsive development to showcase your work and help clients get in touch.
                             </PreviewText>
-                            <LinkButton onClick={() => scrollToSection("contacts")}>Contact me</LinkButton>
+                            <PreviewActions>
+                                <LinkButton href="#projects" onClick={(event) => {event.preventDefault(); scrollToSection("projects");}}>View projects</LinkButton>
+                                <LinkButton href="#contacts" $secondary onClick={(event) => {event.preventDefault(); scrollToSection("contacts");}}>Contact me</LinkButton>
+                            </PreviewActions>
                             </Fade>
                         </TextSection>
                         <Fade direction={"down"} triggerOnce={true}>

@@ -1,3 +1,6 @@
+import {useRef, useState, useId, useEffect} from "react";
+import {createPortal} from "react-dom";
+
 type ProjectCardProps = {
     image: string;
     title: string;
@@ -8,6 +11,8 @@ type ProjectCardProps = {
     liveLabel?: string;
     codeLabel?: string;
     codeNote?: string;
+    highlight: string;
+    caseStudy: {challenge: string; work: string; result: string};
 };
 
 import {
@@ -18,7 +23,7 @@ import {
     CardText,
     CardLinks,
     CardLink,
-    ImageLink
+    ImageLink, CardRole, CardHighlight, ProjectDetails, StudyText, ProjectDialog, DialogHeader, DialogClose
 } from "./Card.styles.ts";
 
 import {Icon} from "../../sprites/Icon.tsx";
@@ -32,9 +37,13 @@ export const Card = ({
                          codeUrl,
                          liveLabel = "Live Preview",
                          codeLabel = "View Code",
-                         codeNote
+                         codeNote,
+                         highlight,
+                         caseStudy
                      }: ProjectCardProps): JSX.Element => {
+    const [detailsOpen, setDetailsOpen] = useState(false);
     return (
+        <>
         <CardSection>
             <ImageLink  href={liveUrl}
                         target="_blank"
@@ -45,8 +54,9 @@ export const Card = ({
 
             <CardBody>
                 <CardTitle>{title}</CardTitle>
-
-                <CardText>{description}</CardText>
+                <CardRole>Design & Development</CardRole>
+                <CardHighlight>{highlight}</CardHighlight>
+                <ProjectDetails type="button" onClick={() => setDetailsOpen(true)}>Explore the project →</ProjectDetails>
                 {techStack && <CardText style={{ marginTop: "16px" }}>Tech stack: {techStack}</CardText>}
 
                 <CardLinks>
@@ -62,5 +72,42 @@ export const Card = ({
                 </CardLinks>
             </CardBody>
         </CardSection>
+        {detailsOpen && <ProjectOverview title={title} description={description} caseStudy={caseStudy} onClose={() => setDetailsOpen(false)} />}
+        </>
     );
 };
+
+function ProjectOverview({title, description, caseStudy, onClose}: Pick<ProjectCardProps, 'title' | 'description' | 'caseStudy'> & {onClose: () => void}) {
+    const dialog = useRef<HTMLDialogElement>(null);
+    const titleId = useId();
+    useEffect(() => {
+        const element = dialog.current;
+        const previousOverflow = document.body.style.overflow;
+        const previousFocus = document.activeElement as HTMLElement | null;
+        element?.showModal();
+        document.body.style.overflow = 'hidden';
+        return () => {
+            element?.close();
+            document.body.style.overflow = previousOverflow;
+            previousFocus?.focus({preventScroll: true});
+        };
+    }, []);
+
+    return createPortal(
+        <ProjectDialog ref={dialog} aria-labelledby={titleId} onCancel={event => {event.preventDefault(); onClose();}} onClick={event => {
+            if (event.target !== event.currentTarget) return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
+        }}>
+            <DialogHeader>
+                <CardTitle id={titleId}>{title}</CardTitle>
+                <DialogClose type="button" onClick={onClose} aria-label="Close project details" autoFocus>×</DialogClose>
+            </DialogHeader>
+            <CardRole>Design & Development</CardRole>
+            <CardText>{description}</CardText>
+            <StudyText><strong>The brief</strong>{caseStudy.challenge}</StudyText>
+            <StudyText><strong>My contribution</strong>{caseStudy.work}</StudyText>
+            <StudyText><strong>The result</strong>{caseStudy.result}</StudyText>
+        </ProjectDialog>, document.body
+    );
+}

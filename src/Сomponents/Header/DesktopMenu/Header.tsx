@@ -1,4 +1,5 @@
-import {useState, useEffect} from "react";
+import {useActiveSection} from "../../Shared/useActiveSection.ts";
+
 import {
     HeaderNav,
     HeaderWrapper,
@@ -15,56 +16,7 @@ import logo from "../../../assets/images/logo.svg"
 const items = ["HOME", "PROJECTS", "SKILLS", "ABOUT ME", "CONTACTS"];
 
 export default function Header(): JSX.Element {
-    const [active, setActive] = useState("HOME");
-
-    useEffect(() => {
-        const sections = document.querySelectorAll("section, header, footer");
-        const projectsSection = document.getElementById("projects");
-
-        const defaultObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (
-                        entry.isIntersecting &&
-                        entry.target.id !== "projects"
-                    ) {
-                        setActive(entry.target.id.toUpperCase());
-                    }
-                });
-            },
-            {
-                threshold: 0.6
-            }
-        );
-
-        const projectsObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setActive("PROJECTS");
-                    }
-                });
-            },
-            {
-                threshold: 0.5
-            }
-        );
-
-        sections.forEach((section) => {
-            if (section.id !== "projects") {
-                defaultObserver.observe(section);
-            }
-        });
-
-        if (projectsSection) {
-            projectsObserver.observe(projectsSection);
-        }
-
-        return () => {
-            defaultObserver.disconnect();
-            projectsObserver.disconnect();
-        };
-    }, []);
+    const active = useActiveSection();
 
     return (
         <HeaderWrapper>
@@ -79,6 +31,7 @@ export default function Header(): JSX.Element {
                                 <li key={item}>
                                     <HeaderNavItem
                                         $active={active === item}
+                                        aria-current={active === item ? "location" : undefined}
                                         onClick={() => scrollToSection(item.toLowerCase())}
                                     >
                                         {item === "CONTACTS" ? "CONTACT" : item}

@@ -9,6 +9,13 @@ export const GlobalStyle = createGlobalStyle`
     html {
         font-size: 100%; //берет размер шрифта из системы
     }
+
+    section[id] { scroll-margin-top: 90px; }
+
+    a:focus-visible, button:focus-visible {
+        outline: 2px solid #ff9200;
+        outline-offset: 4px;
+    }
     
 
     body {

@@ -71,13 +71,98 @@ export const CardTitle = styled.h3`
 export const CardText = styled.p`
     white-space: pre-line;
     font-family: Montserrat, sans-serif;
-    font-weight: 100;
+    font-weight: 400;
     font-size: 1.1rem;
-    line-height: 1.5rem;
-    letter-spacing: 0.05em;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
 
+    color: rgba(255, 255, 255, 0.8);
+
+`;
+
+export const CardRole = styled.p`
+    font-family: Montserrat, sans-serif;
+    font-weight: 400;
     color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+`;
 
+export const CardHighlight = styled.p`
+    font-family: Montserrat, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #eeeef5;
+    margin-bottom: 18px;
+`;
+
+export const ProjectDetails = styled.button`
+    font-family: Montserrat, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    align-self: flex-start;
+    border: 0;
+    padding: 8px 0;
+    background: linear-gradient(90deg, #ff6200, #ffcc00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #ff9200;
+    cursor: pointer;
+    margin-bottom: 8px;
+    &:hover { text-decoration: underline; text-decoration-color: #ff9200; text-underline-offset: 5px; }
+`;
+
+export const ProjectDialog = styled.dialog`
+    width: min(700px, calc(100% - 32px));
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid rgba(255, 146, 0, 0.4);
+    border-radius: 8px;
+    background: #0d0e1b;
+    color: #ffffff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+    &::backdrop { background: rgba(7, 7, 15, 0.85); }
+`;
+
+export const DialogHeader = styled.div`
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    justify-content: space-between;
+    h3 { line-height: 1.3; }
+`;
+
+export const DialogClose = styled.button`
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #ff9200;
+    font-family: Montserrat, sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+`;
+
+export const StudyText = styled.p`
+    font-family: Montserrat, sans-serif;
+    letter-spacing: 0.04em;
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #c6c6d3;
+    strong { display: block; color: #fff; margin-bottom: 4px; }
 `;
 
 export const CardLinks = styled.div`

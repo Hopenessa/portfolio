@@ -1,4 +1,5 @@
-import {useEffect, useState} from "react";
+import {useActiveSection} from "../../Shared/useActiveSection.ts";
+import {useState} from "react";
 import {
     MobileMenuWrapper,
     BurgerButton,
@@ -25,63 +26,7 @@ export default function BurgerHeader(): JSX.Element {
         setMenuIsOpen(false);
     };
 
-    const [active, setActive] = useState("HOME");
-
-    useEffect(() => {
-        const sections = document.querySelectorAll("section, footer");
-        const projectsSection = document.getElementById("projects");
-
-        const handleScroll = () => {
-            if (window.scrollY < 100) {
-                setActive("HOME");
-            }
-        };
-
-        const defaultObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (
-                        entry.isIntersecting &&
-                        entry.target.id !== "projects"
-                    ) {
-                        setActive(entry.target.id.toUpperCase());
-                    }
-                });
-            },
-            {
-                threshold: 0.6
-            }
-        );
-
-        const projectsObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setActive("PROJECTS");
-                    }
-                });
-            },
-            {
-                threshold: 0.2
-            }
-        );
-
-        sections.forEach((section) => {
-            if (section.id !== "projects") {
-                defaultObserver.observe(section);
-            }
-        });
-
-        if (projectsSection) {
-            projectsObserver.observe(projectsSection);
-        }
-
-        return () => {
-            defaultObserver.disconnect();
-            projectsObserver.disconnect();
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
+    const active = useActiveSection();
 
 
     return (
@@ -89,6 +34,8 @@ export default function BurgerHeader(): JSX.Element {
             <BurgerButton
                 $isOpen={menuIsOpen}
                 onClick={toggleMenu}
+                aria-label="Open navigation"
+                aria-expanded={menuIsOpen}
             >
                 <Icon
                     id="listSvg"
@@ -101,7 +48,7 @@ export default function BurgerHeader(): JSX.Element {
             </BurgerButton>
 
             <MobileMenuPopup $isOpen={menuIsOpen}>
-                <CloseButton onClick={closeMenu}>
+                <CloseButton onClick={closeMenu} aria-label="Close navigation">
                     <Icon
                         id="xSvg"
                         width={40}
@@ -118,6 +65,7 @@ export default function BurgerHeader(): JSX.Element {
                             <MobileNavItem
                                 key={item}
                                 $active={active === item}
+                                aria-current={active === item ? "location" : undefined}
                                 onClick={() => {
                                     scrollToSection(item.toLowerCase());
                                     closeMenu()

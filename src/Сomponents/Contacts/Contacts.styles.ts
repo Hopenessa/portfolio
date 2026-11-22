@@ -123,8 +123,11 @@ export const Textarea = styled.textarea`
 
 export const ContactsLinks = styled.ul`
     display: flex;
-    gap: 30px;
-    padding: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    padding: 0;
+    margin: 0 0 32px;
     list-style: none;
 `;
 
@@ -134,10 +137,23 @@ export const ContactsItem = styled.li`
 
 export const ContactsLink = styled.a`
     display: flex;
+    gap: 10px;
+    min-height: 52px;
+    padding: 6px 0;
+    font-family: Montserrat, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.7);
     align-items: center;
     justify-content: center;
 
     text-decoration: none;
+    transition: color 0.2s ease;
+    svg { transition: color 0.2s ease, transform 0.3s ease; flex-shrink: 0; }
+    &:hover, &:focus-visible {
+        color: #ff9200;
+        svg { color: #ff9200; transform: scale(1.2); }
+    }
 
     &:focus-visible {
         outline: 2px solid #ff9200;

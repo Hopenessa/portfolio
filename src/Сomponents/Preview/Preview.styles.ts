@@ -109,7 +109,14 @@ export const PreviewImage = styled.img`
     }
 `;
 
-export const LinkButton = styled.a`
+export const PreviewActions = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+`;
+
+export const LinkButton = styled.a<{$secondary?: boolean}>`
     text-transform: uppercase;
     font-family: 'Montserrat', sans-serif;
 
@@ -135,11 +142,21 @@ export const LinkButton = styled.a`
     padding: 0 20px;
 
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+    ${({$secondary}) => $secondary && `
+        background: transparent;
+        color: #f2f2f5;
+        border: 2px solid #f2f2f5;
+        &:hover {
+            color: #ff9200;
+            border-color: #ff9200;
+        }
+    `}
 
     &:hover {
         transform: scale(1.1);
-        background: linear-gradient(90deg, #ffcc00 0%, #ff6200 100%)
+        background: ${({$secondary}) => $secondary ? '#07070f' : 'linear-gradient(90deg, #ffcc00 0%, #ff6200 100%)'};
     }
 `;
 

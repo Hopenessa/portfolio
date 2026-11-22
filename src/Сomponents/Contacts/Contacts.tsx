@@ -21,6 +21,11 @@ const icons = [
         url: "https://t.me/persik_redhead"
     },
     {
+        id: "instagramSvg",
+        label: "Instagram",
+        url: "https://www.instagram.com/n.ekrasova/"
+    },
+    {
         id: "whatsappSvg",
         label: "WhatsApp",
         url: "https://wa.me/79957875078"
@@ -72,7 +77,24 @@ export default function Contacts(): JSX.Element {
             <Container>
                     <FlexWrapper $direction="column">
                         <ContactsTitle>Contact me</ContactsTitle>
-                        <ContactsIntro>Have a project in mind? I’d love to hear about it. Use the form below or message me on Telegram or WhatsApp — whichever works best for you.</ContactsIntro>
+                        <ContactsIntro>Have a project in mind? I’d love to hear about it. Use the form below or message me on Telegram, Instagram, or WhatsApp — whichever works best for you.</ContactsIntro>
+                        <ContactsLinks>
+                            {icons.map(({id, url, label}) => (
+                                <ContactsItem key={id}>
+                                    <ContactsLink href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                                        <Icon
+                                            id={id}
+                                            width={40}
+                                            height={40}
+                                            viewBox="0 0 16 16"
+                                            iconHover="none"
+                                            iconColor="#FFFFFF5F"
+                                        />
+                                        <span>{label}</span>
+                                    </ContactsLink>
+                                </ContactsItem>
+                            ))}
+                        </ContactsLinks>
                         <FormWrapper ref={form} onSubmit={sendEmail} aria-busy={status === 'sending'}>
                             <FormGroup>
                                 <FormLabel htmlFor="contact-email">Email (required)</FormLabel>
@@ -96,22 +118,7 @@ export default function Contacts(): JSX.Element {
                             </FormStatus>
                         </FormWrapper>
 
-                        <ContactsLinks>
-                            {icons.map(({id, url, label}) => (
-                                <ContactsItem key={id}>
-                                    <ContactsLink href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-                                        <Icon
-                                            id={id}
-                                            width={40}
-                                            height={40}
-                                            viewBox="0 0 16 16"
-                                            iconHover="visible"
-                                            iconColor="#FFFFFF5F"
-                                        />
-                                    </ContactsLink>
-                                </ContactsItem>
-                            ))}
-                        </ContactsLinks>
+
                     </FlexWrapper>
             </Container>
         </ContactsSection>
