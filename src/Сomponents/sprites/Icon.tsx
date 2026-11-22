@@ -1,5 +1,5 @@
 import sprite from "../../assets/images/IconSprite.svg";
-import styled from "styled-components";
+import styled, {css} from "styled-components";
 
 
 type IconProps = {
@@ -9,12 +9,12 @@ type IconProps = {
     viewBox: string;
 
     iconColor: string;
-    iconHover: string;
+    iconHover: "none" | "visible";
 };
 
 type IconStyledProps = {
     $iconColor: string;
-    $iconHover: string;
+    $iconHover: "none" | "visible";
 }
 
 export const Icon = ({id, width = 150, height = 150, viewBox, iconColor, iconHover}: IconProps) => {
@@ -29,12 +29,13 @@ export const Icon = ({id, width = 150, height = 150, viewBox, iconColor, iconHov
 const StyledSvg = styled.svg<IconStyledProps>`
     ${({ $iconColor }) => `color: ${$iconColor || "#FFFFFF3F"};`}
 
-    transition: color 0.2s ease, transform 0.3s ease;
-
-    &:hover {
-        ${({ $iconHover }) => `pointer-events: ${$iconHover || "visible"};`}
-        color: #ff9200;
-        transform: scale(1.3);
+    ${({$iconHover}) => $iconHover === "visible" && css`
+        transition: color 0.2s ease, transform 0.3s ease;
         transform-origin: center;
-    }
-;`
+
+        &:hover {
+            color: #ff9200;
+            transform: scale(1.3);
+        }
+    `}
+`;
