@@ -4,6 +4,8 @@
 Prepare the existing portfolio for publication; preserve its design while fixing confirmed code, accessibility and deployment issues. Branch: main. Changes are local, not deployed.
 
 ## Completed
+- Scrollbar follow-up: user confirmed gradient/rounding work in Chrome and Firefox shows the solid-colour fallback. Increased Chromium/WebKit track from 12px to 14px and reduced thumb borders from 3px to 2px, giving a 10px visible thumb instead of 6px. Firefox fallback unchanged.
+- Portfolio visual update finished locally. Shared scrollbar styling (including Privacy Policy and scrollable content): dark track, rounded orange/yellow gradient thumb in Chromium/WebKit, solid orange fallback elsewhere; native colours preserved in forced-colour mode. Final lint, TypeScript/build passed. Next: user visual review, then commit/deploy only when requested.
 - About me heading enlarged independently to clamp(2.25rem, 4.8vw, 4rem), retaining its text-width gradient. Contact form privacy link now reads only Privacy Policy; new-tab behaviour retained. TypeScript and diff checks passed.
 - About me final readability tweak: uniform overlay now 46% (was 42%). Heading gradient now spans the text width via fit-content and centred margins, making the original orange-to-yellow transition visible across the letters instead of the entire 800px container. No animation added.
 - Restored WEB DEVELOPER's original serif stack and sizing from HEAD: Tinos/Times New Roman/serif, weight 400, clamp(1.3rem, 2vw, 3.5rem), no added tracking. Tinos is not bundled, so Times New Roman is the normal Windows fallback. Other typography unchanged. About me uniform black overlay increased from 30% to 42%; subtle text stroke retained.

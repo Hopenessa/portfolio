@@ -30,3 +30,38 @@
     --tracking-body: 0.01em;
     --tracking-heading: 0.025em;
 }
+
+@media (forced-colors: none) {
+    @supports selector(::-webkit-scrollbar) {
+        ::-webkit-scrollbar {
+            width: 14px;
+            height: 14px;
+        }
+
+        ::-webkit-scrollbar-track,
+        ::-webkit-scrollbar-corner {
+            background: #07070f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            min-height: 44px;
+            border: 2px solid #07070f;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ff6200, #ffcc00);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffcc00;
+        }
+
+        ::-webkit-scrollbar-thumb:active {
+            background: #ff9200;
+        }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-color: #ff9200 #07070f;
+        }
+    }
+}
