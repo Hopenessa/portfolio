@@ -2,7 +2,7 @@ import styled, {css} from "styled-components";
 import {Theme} from "../../../styles/Theme.ts";
 
 export const CardSection = styled.div<{$featured?: boolean}>`
-    min-height: 500px;
+    min-height: 0;
     height: 100%;
 
     background: #0D0E1B;
@@ -14,16 +14,30 @@ export const CardSection = styled.div<{$featured?: boolean}>`
     ${({$featured}) => $featured && css`
         min-height: 0;
         display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-        align-items: center;
-        padding: clamp(20px, 2.5vw, 32px);
-        gap: clamp(20px, 3vw, 40px);
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        align-items: stretch;
 
-        & > a { min-width: 0; }
-        & > div { padding: 0; min-width: 0; }
-        & h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+        & > a {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            background: #070707;
+        }
+        & > a img {
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+        }
+        & > div { min-width: 0; }
 
-        @media (max-width: 900px) {
+        @media (min-width: 1101px) {
+            & > div {
+                padding: 22px 26px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 1100px) {
             grid-template-columns: minmax(0, 1fr);
         }
     `}
@@ -80,13 +94,13 @@ export const CardTitle = styled.h3`
     
     font-family: var(--font-family);
     font-weight: 600;
-    font-size: var(--title-card);
+    font-size: clamp(1.5rem, 2.2vw, 1.8rem);
     line-height: 1.3;
     letter-spacing: 0.04em;
 
     color: #ffffff;
     
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     
 `;
 
@@ -94,8 +108,8 @@ export const CardText = styled.p`
     font-family: var(--font-family-text);
     white-space: pre-line;
     font-weight: 400;
-    font-size: var(--text-body);
-    line-height: var(--leading-body);
+    font-size: 1rem;
+    line-height: 1.5;
     letter-spacing: 0.01em;
 
     color: rgba(255, 255, 255, 0.8);
@@ -108,18 +122,19 @@ export const CardRole = styled.p`
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.85rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    margin-bottom: 10px;
 `;
 
 export const CardHighlight = styled.p`
     font-family: var(--font-family-text);
     font-weight: 400;
-    letter-spacing: 0.04em;
-    font-size: var(--text-body);
-    line-height: 1.6;
+    letter-spacing: 0.01em;
+    font-size: 1rem;
+    line-height: 1.5;
     color: #eeeef5;
-    margin-bottom: 18px;
+    margin-bottom: 8px;
 `;
 
 export const ProjectDetails = styled.button`
