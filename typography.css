@@ -1,0 +1,32 @@
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('./fonts/Manrope-Variable.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Source Sans 3';
+    font-style: normal;
+    font-weight: 200 900;
+    font-display: swap;
+    src: url('./fonts/SourceSans3-Variable.ttf') format('truetype');
+}
+
+:root {
+    --font-family: 'Manrope', Arial, sans-serif;
+    --font-family-text: 'Manrope', Arial, sans-serif;
+    --font-family-action: Arial, Helvetica, sans-serif;
+    --text-small: 0.875rem;
+    --text-base: 1rem;
+    --text-body: 1.1rem;
+    --text-lead: clamp(1.1rem, 1.5vw, 1.25rem);
+    --title-section: clamp(2rem, 4vw, 3.5rem);
+    --title-card: clamp(1.25rem, 1.8vw, 1.5rem);
+    --title-sub: 1.25rem;
+    --leading-body: 1.65;
+    --leading-heading: 1.2;
+    --tracking-body: 0.01em;
+    --tracking-heading: 0.025em;
+}
