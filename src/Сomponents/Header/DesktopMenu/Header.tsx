@@ -1,4 +1,5 @@
 import {useActiveSection} from "../../Shared/useActiveSection.ts";
+import {navigationItems} from "../../Shared/navigation.ts";
 
 import {
     HeaderNav,
@@ -13,7 +14,6 @@ import {scrollToSection} from "../../Shared/ScrollToSections.ts";
 import logo from "../../../assets/images/logo.svg"
 
 
-const items = ["HOME", "PROJECTS", "SKILLS", "ABOUT ME", "CONTACTS"];
 
 export default function Header(): JSX.Element {
     const active = useActiveSection();
@@ -23,18 +23,19 @@ export default function Header(): JSX.Element {
             <Container>
                 <FlexWrapper $direction="row">
                     <LogoWrapper>
-                        <img src={logo} alt="logo" width={50} height={50}/>
+                        <img src={logo} alt="Hopenessa" width={50} height={50}/>
                     </LogoWrapper>
                     <HeaderNav>
                     <HeaderNavList>
-                            {items.map((item) => (
-                                <li key={item}>
+                            {navigationItems.map(({id, label}) => (
+                                <li key={id}>
                                     <HeaderNavItem
-                                        $active={active === item}
-                                        aria-current={active === item ? "location" : undefined}
-                                        onClick={() => scrollToSection(item.toLowerCase())}
+                                        href={`#${id}`}
+                                        $active={active === id}
+                                        aria-current={active === id ? "location" : undefined}
+                                        onClick={event => {event.preventDefault(); scrollToSection(id);}}
                                     >
-                                        {item === "CONTACTS" ? "CONTACT" : item}
+                                        {label}
                                     </HeaderNavItem>
                                 </li>
                             ))}

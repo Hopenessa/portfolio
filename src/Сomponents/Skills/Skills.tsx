@@ -7,7 +7,7 @@ import {
 import {Icon} from "../sprites/Icon.tsx";
 import {Container} from "../Shared/Container.ts";
 import {FlexWrapper} from "../Shared/FlexWrapper.ts";
-import { Fade } from "react-awesome-reveal";
+import {MotionFade as Fade} from "../Shared/MotionFade.tsx";
 import nodeLogo from '../../assets/images/nodedotjs.svg';
 import sqliteLogo from '../../assets/images/sqlite.svg';
 import telegramLogo from '../../assets/images/telegram.svg';

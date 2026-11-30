@@ -1,9 +1,8 @@
 import {useEffect, useState} from "react";
-
-const sectionIds = ['home', 'projects', 'skills', 'about me', 'contacts'];
+import {navigationItems} from './navigation.ts';
 
 export function useActiveSection() {
-    const [active, setActive] = useState('HOME');
+    const [active, setActive] = useState('home');
 
     useEffect(() => {
         let frame = 0;
@@ -11,12 +10,12 @@ export function useActiveSection() {
             frame = 0;
             const marker = Math.min(window.innerHeight * 0.3, 180);
             let current = 'home';
-            for (const id of sectionIds) {
+            for (const {id} of navigationItems) {
                 const section = document.getElementById(id);
                 if (section && section.getBoundingClientRect().top <= marker) current = id;
             }
             if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'contacts';
-            setActive(current.toUpperCase());
+            setActive(current);
         };
         const schedule = () => {
             if (!frame) frame = requestAnimationFrame(update);

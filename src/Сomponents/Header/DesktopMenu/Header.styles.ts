@@ -36,7 +36,7 @@ export const LogoWrapper = styled.div`
     
 `;
 
-export const HeaderNav = styled.div`
+export const HeaderNav = styled.nav`
     width: 100%;
     @media ${Theme.media.mobile} {
         display: none;
@@ -54,25 +54,25 @@ export const HeaderNavList = styled.ul`
 `;
 
 export const HeaderNavItem = styled.a<{ $active?: boolean }>`
-    font-weight: 600; //полужирный текст
+    font-weight: 600;
     font-size: 1rem;
-    cursor: pointer; //показывает курсором что на него можно нажать
-    text-transform: uppercase; //все буквы заглавные
-    font-family: 'Oswald', sans-serif; //стиль текста
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
 
     color: #ff9200;
 
     display: block;
 
-    transition: color 0.2s ease, font-size 0.2s ease, transform 0.2s ease; //задаем правила анимации
+    transition: color 0.2s ease, font-size 0.2s ease, transform 0.2s ease;
 
     ${({$active}) => {
         if ($active) {
           return `
       font-size: 1.3rem;
-      background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%); //применяем градиент к фону
-    -webkit-background-clip: text; //вырезаем фон по форме текста
-    -webkit-text-fill-color: transparent; //делаем текст прозрачной маской
+      background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     `;
         }
         return "";

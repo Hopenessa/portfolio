@@ -19,8 +19,8 @@ type IconStyledProps = {
 
 export const Icon = ({id, width = 150, height = 150, viewBox, iconColor, iconHover}: IconProps) => {
     return (
-        <StyledSvg width={width} height={height} viewBox={viewBox} $iconColor={iconColor} $iconHover={iconHover}>
-            <use href={`${sprite}#${id}`}/>  {/*на старых браузерах все равно потребуется xlinkHref*/}
+        <StyledSvg aria-hidden="true" focusable="false" width={width} height={height} viewBox={viewBox} $iconColor={iconColor} $iconHover={iconHover}>
+            <use href={`${sprite}#${id}`}/>
         </StyledSvg>
     );
 };

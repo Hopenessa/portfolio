@@ -41,3 +41,12 @@ export const Copyright = styled.p`
     font-size: 0.875rem;
     color: rgba(255, 255, 255, 0.6);
 `;
+
+export const PrivacyLink = styled.a`
+    font-family: Montserrat, sans-serif;
+    font-size: 0.875rem;
+    color: #bfbfcc;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    &:hover { color: #ff9200; }
+`;

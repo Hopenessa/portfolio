@@ -48,7 +48,7 @@ export const Card = ({
             <ImageLink  href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer">
-            <CardImage src={image} alt={title}/>
+            <CardImage src={image} alt={`${title} website preview`} loading="lazy" decoding="async" width={1280} height={720}/>
 
             </ImageLink>
 
@@ -56,7 +56,7 @@ export const Card = ({
                 <CardTitle>{title}</CardTitle>
                 <CardRole>Design & Development</CardRole>
                 <CardHighlight>{highlight}</CardHighlight>
-                <ProjectDetails type="button" onClick={() => setDetailsOpen(true)}>Explore the project →</ProjectDetails>
+                <ProjectDetails type="button" aria-haspopup="dialog" aria-label={`Explore ${title}`} onClick={() => setDetailsOpen(true)}>Explore the project →</ProjectDetails>
                 {techStack && <CardText style={{ marginTop: "16px" }}>Tech stack: {techStack}</CardText>}
 
                 <CardLinks>

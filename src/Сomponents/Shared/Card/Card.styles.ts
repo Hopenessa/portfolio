@@ -22,6 +22,10 @@ export const CardSection = styled.div`
         transform-origin: center;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        &:hover { transform: none; }
+    }
+
     @media ${Theme.media.mobile} {
         &:hover {
             transform: none;
@@ -41,6 +45,7 @@ export const ImageLink = styled.a`
 export const CardImage = styled.img`
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
 `;
@@ -166,13 +171,13 @@ export const StudyText = styled.p`
 `;
 
 export const CardLinks = styled.div`
-    margin-top: auto; //прижимает ссылку вниз контейнера
+    margin-top: auto;
 
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
-    justify-content: space-between; //распределяет по контейнеру не оставляя отступов слева и справа
+    justify-content: space-between;
 
     padding-top: 15px;
 `;

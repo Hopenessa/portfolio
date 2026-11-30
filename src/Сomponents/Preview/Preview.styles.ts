@@ -13,7 +13,7 @@ export const PreviewSection = styled.section`
     background-position: center;
     background-repeat: no-repeat;
 
-    display: flex; //приходится тут оставить, чтобы было центрирование высоты, иначе все прилипает к верху
+    display: flex;
     justify-content: center;
     align-items: center;
     & > * {
@@ -56,7 +56,8 @@ export const TextSection = styled.div`
     flex-direction: column;
     gap: 25px;
 
-    width: clamp(300px, 30vw, auto);
+    width: 100%;
+    min-width: 0;
 
     flex: 1 1 300px;
 
@@ -71,9 +72,6 @@ export const PreviewLabel = styled.h1`
     font-size: clamp(1.3rem, 2vw, 3.5rem);
     color: #ffffff;
     line-height: 100%;
-    p {
-        display: none;
-    }
 `;
 
 export const PreviewName = styled.span`
@@ -82,9 +80,9 @@ export const PreviewName = styled.span`
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     line-height: 100%;
 
-    background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%); //применяем градиент к фону
-    -webkit-background-clip: text; //вырезаем фон по форме текста
-    -webkit-text-fill-color: transparent; //делаем текст прозрачной маской
+    background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 `;
 
 export const PreviewText = styled.p`
@@ -100,6 +98,8 @@ export const PreviewText = styled.p`
 `;
 
 export const PreviewImage = styled.img`
+    max-width: 100%;
+    max-width: 100%;
     width: clamp(400px, 30vw, 500px);
     height: auto;
     object-fit: cover;

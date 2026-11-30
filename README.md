@@ -1,50 +1,40 @@
-# React + TypeScript + Vite
+# Hopenessa Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React, TypeScript, styled-components and Vite.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Use Node.js 20.19+ or a current LTS release and pnpm.
+- Install dependencies: `pnpm install --frozen-lockfile`.
+- Start development: `pnpm dev`. Open the address printed in the terminal; another project may occupy port 5173.
+- Validate: `pnpm lint` and `pnpm build`.
+- Preview the production build: `pnpm preview`.
 
-## Expanding the ESLint configuration
+An npm lockfile is also maintained. When changing dependencies, keep both lockfiles consistent. Avoid mixing package managers for installs in the same node_modules folder.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Publish to GitHub Pages
 
-- Configure the top-level `parserOptions` property like this:
+`pnpm deploy` first builds the website and then publishes dist to the gh-pages branch. The repository Pages settings must use gh-pages / (root) for this workflow. Pushing main alone does not publish the compiled site. Confirm the target with `git remote -v` before publishing.
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+The build uses a relative base so assets work under a repository subpath. Privacy Policy is a standalone public/privacy.html page and is copied to dist.
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Project structure
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+- src/Сomponents: section components, styles and shared UI. The first character in Сomponents is Cyrillic; preserve exact spelling in imports.
+- src/assets/images: local project images and SVG icons.
+- public: favicons, manifest and Privacy Policy.
+- docs/STATUS.md: current project status, completed checks and remaining work.
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+## Contact form
+
+EmailJS delivers enquiries to the owner's connected Gmail inbox. Its public key, service ID and template ID are client-side identifiers, not private secrets. Never add account passwords or private API keys to this frontend.
+
+Allowed origins, abuse protection, recipient/template settings and EmailJS history retention are managed in the EmailJS account and must be checked there. Review public/privacy.html whenever data handling changes.
+
+## Accessibility and motion
+
+The site includes a skip link, main landmark, keyboard navigation, accessible dialog and form labels. Reduced-motion settings bypass reveals and heading typing, stop animated placeholders and remove movement/animated scrolling. Browser verification details and outstanding checks are recorded in docs/STATUS.md.
+
+## Icon sources
+
+Additional technology icons are adapted from Simple Icons (https://github.com/simple-icons/simple-icons). The PDF.js logo comes from https://mozilla.github.io/pdf.js/images/logo.svg. Brand marks belong to their respective owners.

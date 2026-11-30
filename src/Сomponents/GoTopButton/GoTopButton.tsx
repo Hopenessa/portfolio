@@ -17,7 +17,8 @@ export default function GoTopButton(): JSX.Element {
             }
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, {passive: true});
 
         return () => {
             window.removeEventListener("scroll", handleScroll);
@@ -27,14 +28,14 @@ export default function GoTopButton(): JSX.Element {
     const scrollToTop = () => {
         window.scrollTo({
             top: 0,
-            behavior: "smooth"
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? "instant" : "smooth"
         });
     };
 
     if (!isVisible) return <></>;
 
     return (
-        <GoTopButtonWrapper onClick={scrollToTop}>
+        <GoTopButtonWrapper type="button" onClick={scrollToTop} aria-label="Back to top">
             <Icon
                 id="arrowUpSvg"
                 width={28}

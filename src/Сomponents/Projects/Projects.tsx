@@ -5,7 +5,7 @@ import {Card} from "../Shared/Card/Card.tsx";
 import FilmTheatreImage from "../../assets/images/FilmTheatrePortfolio.webp";
 import GoldenMustangImage from "../../assets/images/GoldenMustangStudio.webp";
 import WoodlandKreaturesImage from "../../assets/images/WoodlandKreatures.webp";
-import {Fade} from "react-awesome-reveal";
+import {MotionFade as Fade} from "../Shared/MotionFade.tsx";
 
 const projects = [
     {
@@ -68,8 +68,8 @@ export default function Projects(): JSX.Element {
                               damping={0.2}
                               duration={700}
                               triggerOnce>
-                            {projects.map((project, i) => (
-                                <Card key={i} {...project} />
+                            {projects.map(project => (
+                                <Card key={project.title} {...project} />
                             ))}
                         </Fade>
                     </ProjectsGrid>

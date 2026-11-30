@@ -1,5 +1,6 @@
 import {useActiveSection} from "../../Shared/useActiveSection.ts";
-import {useState} from "react";
+import {navigationItems} from "../../Shared/navigation.ts";
+import {useEffect, useRef, useState} from "react";
 import {
     MobileMenuWrapper,
     BurgerButton,
@@ -13,10 +14,11 @@ import {
 import {Icon} from "../../sprites/Icon.tsx";
 import {scrollToSection} from "../../Shared/ScrollToSections.ts";
 
-const items = ["HOME", "PROJECTS", "SKILLS", "ABOUT ME", "CONTACTS"];
 
 export default function BurgerHeader(): JSX.Element {
     const [menuIsOpen, setMenuIsOpen] = useState(false);
+    const opener = useRef<HTMLButtonElement>(null);
+    const closer = useRef<HTMLButtonElement>(null);
 
     const toggleMenu = () => {
         setMenuIsOpen(!menuIsOpen);
@@ -24,18 +26,36 @@ export default function BurgerHeader(): JSX.Element {
 
     const closeMenu = () => {
         setMenuIsOpen(false);
+        opener.current?.focus({preventScroll: true});
     };
+
+    useEffect(() => {
+        if (!menuIsOpen) return;
+        closer.current?.focus({preventScroll: true});
+        const desktop = window.matchMedia('(min-width: 701px)');
+        const onResize = () => { if (desktop.matches) setMenuIsOpen(false); };
+        desktop.addEventListener('change', onResize);
+        return () => desktop.removeEventListener('change', onResize);
+    }, [menuIsOpen]);
 
     const active = useActiveSection();
 
 
     return (
-        <MobileMenuWrapper>
+        <MobileMenuWrapper onKeyDown={event => {
+            if (event.key === 'Escape' && menuIsOpen) {
+                event.preventDefault();
+                closeMenu();
+            }
+        }}>
             <BurgerButton
                 $isOpen={menuIsOpen}
                 onClick={toggleMenu}
                 aria-label="Open navigation"
                 aria-expanded={menuIsOpen}
+                aria-controls="mobile-navigation"
+                ref={opener}
+                type="button"
             >
                 <Icon
                     id="listSvg"
@@ -47,8 +67,8 @@ export default function BurgerHeader(): JSX.Element {
                 />
             </BurgerButton>
 
-            <MobileMenuPopup $isOpen={menuIsOpen}>
-                <CloseButton onClick={closeMenu} aria-label="Close navigation">
+            {menuIsOpen && <MobileMenuPopup $isOpen id="mobile-navigation">
+                <CloseButton ref={closer} type="button" onClick={closeMenu} aria-label="Close navigation">
                     <Icon
                         id="xSvg"
                         width={40}
@@ -59,24 +79,27 @@ export default function BurgerHeader(): JSX.Element {
                     />
                 </CloseButton>
 
-                <MobileNav>
+                <MobileNav aria-label="Mobile navigation">
                     <MobileNavList>
-                        {items.map((item) => (
+                        {navigationItems.map(({id, label}) => (
+                            <li key={id}>
                             <MobileNavItem
-                                key={item}
-                                $active={active === item}
-                                aria-current={active === item ? "location" : undefined}
-                                onClick={() => {
-                                    scrollToSection(item.toLowerCase());
+                                href={`#${id}`}
+                                $active={active === id}
+                                aria-current={active === id ? "location" : undefined}
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    scrollToSection(id);
                                     closeMenu()
                                 }}
                             >
-                                {item === "CONTACTS" ? "CONTACT" : item}
+                                {label}
                             </MobileNavItem>
+                            </li>
                         ))}
                     </MobileNavList>
                 </MobileNav>
-            </MobileMenuPopup>
+            </MobileMenuPopup>}
         </MobileMenuWrapper>
     );
 }

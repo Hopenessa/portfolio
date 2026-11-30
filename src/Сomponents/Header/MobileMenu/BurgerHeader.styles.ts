@@ -1,4 +1,4 @@
-// BurgerHeader.styles.ts
+
 
 import styled from "styled-components";
 import { Theme } from "../../../styles/Theme.ts";
@@ -65,8 +65,9 @@ export const MobileMenuPopup = styled.div<MobileMenuPopupProps>`
     top: 0;
     right: 0;
 
-    width: 280px;
-    height: 100vh;
+    width: min(280px, 100vw);
+    height: 100dvh;
+    overflow-y: auto;
 
     background: #07070f;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
@@ -93,7 +94,8 @@ export const MobileNavList = styled.ul`
     padding: 0;
 `;
 
-export const MobileNavItem = styled.li<{ $active?: boolean }>`
+export const MobileNavItem = styled.a<{ $active?: boolean }>`
+    display: inline-block;
     font-family: Montserrat, sans-serif;
     font-size: 1rem;
     font-weight: 600;
@@ -106,9 +108,9 @@ export const MobileNavItem = styled.li<{ $active?: boolean }>`
         if ($active) {
             return `
       font-size: 1.3rem;
-      background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%); //применяем градиент к фону
-    -webkit-background-clip: text; //вырезаем фон по форме текста
-    -webkit-text-fill-color: transparent; //делаем текст прозрачной маской
+      background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     `;
         }
         return "";

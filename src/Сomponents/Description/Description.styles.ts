@@ -12,9 +12,9 @@ export const DescriptionSection = styled.section`
     justify-content: center;
     
     background: url(${Image});
-    background-size: cover; //масштабирование изображения
-    background-position: center; //центрируем изображение
-    background-repeat: no-repeat; //изображение не повторяется
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     position: relative;
     & > * {
         z-index: 2;
@@ -26,7 +26,6 @@ export const DescriptionSection = styled.section`
         inset: 0;
 
         background: rgba(0, 0, 0, 0.3);
-        //backdrop-filter: blur(1px);
         
         z-index: 1;
     }
@@ -45,9 +44,9 @@ export const DescriptionTitle = styled.h2`
     line-height: 1.1;
     letter-spacing: 0.04em;
 
-    background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%); //применяем градиент к фону
-    -webkit-background-clip: text; //вырезаем фон по форме текста
-    -webkit-text-fill-color: transparent; //делаем текст прозрачной маской
+    background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
 
     text-align: center;

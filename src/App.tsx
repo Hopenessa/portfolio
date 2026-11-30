@@ -1,4 +1,3 @@
-import './App.css'
 import Preview from "./Сomponents/Preview/Preview.tsx";
 import Header from "./Сomponents/Header/DesktopMenu/Header.tsx";
 import Description from "./Сomponents/Description/Description.tsx";
@@ -15,14 +14,17 @@ function App() {
     return (
         <div className="App">
             <GlobalStyle />
+            <a className="skip-link" href="#main-content" onClick={() => document.getElementById('main-content')?.focus({preventScroll: true})}>Skip to main content</a>
             <Header/>
             <BurgerHeader/>
+            <main id="main-content" tabIndex={-1}>
             <Preview/>
             <Projects/>
             <Skills/>
             <Services/>
             <Description/>
             <Contacts/>
+            </main>
             <Footer/>
             <GoTopButton/>
         </div>

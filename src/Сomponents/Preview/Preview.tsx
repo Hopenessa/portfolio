@@ -15,10 +15,12 @@ import {Frame} from "../sprites/Frame.tsx";
 import {FlexWrapper} from "../Shared/FlexWrapper.ts";
 import {Container} from "../Shared/Container.ts";
 import {scrollToSection} from "../Shared/ScrollToSections.ts";
-import { Fade } from "react-awesome-reveal";
+import {MotionFade as Fade} from "../Shared/MotionFade.tsx";
+import {useReducedMotion} from "../Shared/useReducedMotion.ts";
 
 
 export default function Preview(): JSX.Element {
+    const reducedMotion = useReducedMotion();
     return (
         <PreviewSection id="home">
             <Frame id="Frame" viewBox="0 0 1894 74" svgColor="#07070f" isLookUp={false} flippedHorizontal={true}
@@ -28,9 +30,9 @@ export default function Preview(): JSX.Element {
                     <PreviewContainer>
                         <TextSection>
                             <Fade direction={"down"} triggerOnce={true}>
-                            <PreviewLabel>
-                                <p>WEB DEVELOPER</p>
-                                <Typewriter
+                            <PreviewLabel aria-label="Web developer">
+                                <span aria-hidden="true">
+                                {reducedMotion ? 'WEB DEVELOPER' : <Typewriter
                                     options={{
                                         cursor: ""
                                     }}
@@ -39,7 +41,8 @@ export default function Preview(): JSX.Element {
                                         typewriter.typeString('WEB DEVELOPER').start();
 
                                     }}
-                                />
+                                />}
+                                </span>
                             </PreviewLabel>
                             <PreviewName>Hopenessa</PreviewName>
                             <PreviewText>
@@ -52,7 +55,7 @@ export default function Preview(): JSX.Element {
                             </Fade>
                         </TextSection>
                         <Fade direction={"down"} triggerOnce={true}>
-                        <PreviewImage src={Avatar} alt="profile"/>
+                        <PreviewImage src={Avatar} alt="Illustration of Nadezhda, Hopenessa"/>
                         </Fade>
                     </PreviewContainer>
                 </FlexWrapper>

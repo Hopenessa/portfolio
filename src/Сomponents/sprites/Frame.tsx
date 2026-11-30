@@ -44,6 +44,8 @@ export const Frame = ({
 
     return (
         <FrameSvg
+            aria-hidden="true"
+            focusable="false"
             viewBox={viewBox}
             fill={svgColor}
             preserveAspectRatio="xMidYMid meet"

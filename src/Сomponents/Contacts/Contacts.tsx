@@ -3,7 +3,7 @@ import {
     ContactsSection,
     ContactsLinks,
     ContactsItem,
-    ContactsLink, FormGroup, ContactsIntro, FormStatus
+    ContactsLink, FormGroup, ContactsIntro, FormStatus, PrivacyNotice
 } from "./Contacts.styles.ts";
 
 import {Icon} from "../sprites/Icon.tsx";
@@ -44,7 +44,7 @@ export default function Contacts(): JSX.Element {
     const sending = useRef(false);
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-    const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         if (!form.current || sending.current) return;
@@ -56,21 +56,17 @@ export default function Contacts(): JSX.Element {
         sending.current = true;
         setStatus('sending');
 
-        emailjs
-            .sendForm('service_wsckydz', 'template_l29kb6x', form.current, {
+        try {
+            await emailjs.sendForm('service_wsckydz', 'template_l29kb6x', form.current, {
                 publicKey: '8SZ6d6Z1Pek5Buu5Q',
-            })
-            .then(
-                () => {
-                    setStatus('success');
-                    form.current?.reset();
-                },
-                () => {
-                    setStatus('error');
-                }
-            ).finally(() => {
-                sending.current = false;
             });
+            setStatus('success');
+            form.current?.reset();
+        } catch {
+            setStatus('error');
+        } finally {
+            sending.current = false;
+        }
     }
     return (
         <ContactsSection id="contacts">
@@ -95,7 +91,9 @@ export default function Contacts(): JSX.Element {
                                 </ContactsItem>
                             ))}
                         </ContactsLinks>
-                        <FormWrapper ref={form} onSubmit={sendEmail} aria-busy={status === 'sending'}>
+                        <FormWrapper ref={form} onSubmit={sendEmail} aria-busy={status === 'sending'} onInput={() => {
+                            if (status === 'success' || status === 'error') setStatus('idle');
+                        }}>
                             <FormGroup>
                                 <FormLabel htmlFor="contact-email">Email (required)</FormLabel>
                                 <Input id="contact-email" type="email" autoComplete="email" placeholder={placeholders.email} onFocus={() => finishField('email')} onInput={() => finishField('email')} name="email" required readOnly={status === 'sending'}/>
@@ -109,6 +107,9 @@ export default function Contacts(): JSX.Element {
                                 <FormLabel htmlFor="contact-message">Message (required)</FormLabel>
                                 <Textarea id="contact-message" placeholder={placeholders.message} onFocus={() => finishField('message')} onInput={() => finishField('message')} name="message" required readOnly={status === 'sending'} onChange={(event) => event.currentTarget.setCustomValidity('')}/>
                             </FormGroup>
+                            <PrivacyNotice>
+                                Your email, optional name, and message are sent via EmailJS to my Gmail inbox to respond to your enquiry. Read the <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy (opens in a new tab)</a> for storage details and privacy requests.
+                            </PrivacyNotice>
                             <Button type="submit" disabled={status === 'sending'}>
                                 {status === 'sending' ? 'Sending…' : 'Send message'}
                             </Button>

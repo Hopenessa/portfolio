@@ -14,10 +14,10 @@ export const ContactsTitle = styled.h2`
 
     font-family: Montserrat, sans-serif;
     font-weight: 600;
-    font-size: clamp(2rem, 5vw, 3.5rem); //текст зависит от размера экрана
+    font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 100%;
     color: #ffffff;
-    text-shadow: 0 0 0.8rem #0a0e39; //тень для усиления контраста
+    text-shadow: 0 0 0.8rem #0a0e39;
 
     position: relative;
 
@@ -66,7 +66,7 @@ export const FormWrapper = styled.form`
 
 export const FormGroup = styled.div`
     width: 100%;
-;`
+`
 
 export const FormLabel = styled.label`
     
@@ -99,7 +99,7 @@ export const Input = styled.input`
     outline: none;
 
     font-family: Montserrat, sans-serif;
-    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
 
 `;
 
@@ -114,11 +114,11 @@ export const Textarea = styled.textarea`
 
     background: #0D0E1B;
     color: white;
-    resize: none;
+    resize: vertical;
     outline: none;
 
     font-family: Montserrat, sans-serif;
-    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
 `;
 
 export const ContactsLinks = styled.ul`
@@ -179,5 +179,14 @@ export const FormStatus = styled.p<{$isError: boolean}>`
     &:empty {
         display: none;
     }
+`;
+
+export const PrivacyNotice = styled.p`
+    font-family: Montserrat, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+    color: #bfbfcc;
+    a { color: #ffbf69; text-decoration: underline; text-underline-offset: 3px; }
 `;
 
