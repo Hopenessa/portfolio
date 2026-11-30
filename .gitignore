@@ -11,6 +11,20 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+coverage/
+
+# Local environment values (keep only documented examples in Git)
+.env
+.env.*
+!.env.example
+
+# Local assistant context and working notes
+/docs/STATUS.md
+/.codex/
+/.agents/
+/AGENTS.md
+/CLAUDE.md
 
 # Editor directories and files
 .vscode/*

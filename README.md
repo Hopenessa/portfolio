@@ -23,7 +23,6 @@ The build uses a relative base so assets work under a repository subpath. Privac
 - src/Сomponents: section components, styles and shared UI. The first character in Сomponents is Cyrillic; preserve exact spelling in imports.
 - src/assets/images: local project images and SVG icons.
 - public: favicons, manifest and Privacy Policy.
-- docs/STATUS.md: current project status, completed checks and remaining work.
 
 ## Contact form
 
