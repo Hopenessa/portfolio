@@ -25,9 +25,20 @@ export const PreviewSection = styled.section`
         position: absolute;
         inset: 0;
 
-        background: rgba(0, 0, 0, 0.1);
+        background:
+            radial-gradient(ellipse at 28% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.58) 28%, rgba(0, 0, 0, 0) 70%),
+            rgba(0, 0, 0, 0.15);
+        pointer-events: none;
 
         z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+        &::after {
+            background:
+                radial-gradient(ellipse at 50% 80%, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.6) 32%, rgba(0, 0, 0, 0) 78%),
+                rgba(0, 0, 0, 0.15);
+        }
     }
 `;
 
@@ -67,7 +78,7 @@ export const TextSection = styled.div`
 `;
 
 export const PreviewLabel = styled.h1`
-    font-family: Tinos, serif;
+    font-family: Tinos, "Times New Roman", serif;
     font-weight: 400;
     font-size: clamp(1.3rem, 2vw, 3.5rem);
     color: #ffffff;
@@ -75,7 +86,7 @@ export const PreviewLabel = styled.h1`
 `;
 
 export const PreviewName = styled.span`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 600;
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     line-height: 100%;
@@ -86,19 +97,18 @@ export const PreviewName = styled.span`
 `;
 
 export const PreviewText = styled.p`
-    font-family: Montserrat, sans-serif;
-    font-weight: 400;
-    font-size:1.3rem;
-    line-height: 1.3;
-    letter-spacing: 0.04em;
+    font-family: var(--font-family-text);
+    font-weight: 600;
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
+    letter-spacing: 0.01em;
     color: #ffffff;
     @media ${Theme.media.mobile} {
-        font-size: 1.1rem;
+        font-size: var(--text-body);
     }
 `;
 
 export const PreviewImage = styled.img`
-    max-width: 100%;
     max-width: 100%;
     width: clamp(400px, 30vw, 500px);
     height: auto;
@@ -118,16 +128,16 @@ export const PreviewActions = styled.div`
 
 export const LinkButton = styled.a<{$secondary?: boolean}>`
     text-transform: uppercase;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-family-action);
 
     width: fit-content;
     height: 45px;
 
     text-decoration: none;
 
-    color: #0a0e39;
-    font-size: 1rem;
-    font-weight: 600;
+    color: #07070f;
+    font-size: var(--text-base);
+    font-weight: 700;
 
     background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
 
@@ -155,7 +165,7 @@ export const LinkButton = styled.a<{$secondary?: boolean}>`
     `}
 
     &:hover {
-        transform: scale(1.1);
+        transform: translateY(-2px);
         background: ${({$secondary}) => $secondary ? '#07070f' : 'linear-gradient(90deg, #ffcc00 0%, #ff6200 100%)'};
     }
 `;

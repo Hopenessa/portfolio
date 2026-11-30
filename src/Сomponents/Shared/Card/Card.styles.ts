@@ -18,7 +18,7 @@ export const CardSection = styled.div`
     transition: transform 0.3s ease;
 
     &:hover {
-        transform: translateY(-10px);
+        transform: translateY(-4px);
         transform-origin: center;
     }
 
@@ -61,10 +61,10 @@ export const CardBody = styled.div`
 
 export const CardTitle = styled.h3`
     
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 600;
-    font-size: 1.5rem;
-    line-height: 1.5rem;
+    font-size: var(--title-card);
+    line-height: 1.3;
     letter-spacing: 0.04em;
 
     color: #ffffff;
@@ -74,11 +74,11 @@ export const CardTitle = styled.h3`
 `;
 
 export const CardText = styled.p`
+    font-family: var(--font-family-text);
     white-space: pre-line;
-    font-family: Montserrat, sans-serif;
     font-weight: 400;
-    font-size: 1.1rem;
-    line-height: 1.65;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
     letter-spacing: 0.01em;
 
     color: rgba(255, 255, 255, 0.8);
@@ -86,7 +86,7 @@ export const CardText = styled.p`
 `;
 
 export const CardRole = styled.p`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 400;
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.85rem;
@@ -96,19 +96,19 @@ export const CardRole = styled.p`
 `;
 
 export const CardHighlight = styled.p`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family-text);
     font-weight: 400;
     letter-spacing: 0.04em;
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     line-height: 1.6;
     color: #eeeef5;
     margin-bottom: 18px;
 `;
 
 export const ProjectDetails = styled.button`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 400;
-    font-size: 1rem;
+    font-size: var(--text-base);
     letter-spacing: 0.04em;
     line-height: 1.5;
     align-self: flex-start;
@@ -154,17 +154,17 @@ export const DialogClose = styled.button`
     border: none;
     background: transparent;
     color: #ff9200;
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
 `;
 
 export const StudyText = styled.p`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family-text);
     letter-spacing: 0.04em;
     margin-top: 16px;
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.6;
     color: #c6c6d3;
     strong { display: block; color: #fff; margin-bottom: 4px; }
@@ -188,7 +188,7 @@ export const CardLink = styled.a`
     gap: 6px;
     white-space: nowrap;
 
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     background: linear-gradient(90deg, #ff6200, #ffcc00);
 
     -webkit-background-clip: text;
@@ -196,12 +196,14 @@ export const CardLink = styled.a`
 
     background-clip: text;
     color: transparent;
-    transition: transform 0.2s ease;
+    transition: opacity 0.2s ease;
 
 
-    &:hover {
-        transform: scale(1.1);
-        transform-origin: center;
+    &:hover,
+    &:focus-visible {
         text-decoration: underline;
+        text-decoration-color: #ff9200;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
     }
 `;

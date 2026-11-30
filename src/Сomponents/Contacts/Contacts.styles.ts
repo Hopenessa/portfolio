@@ -12,10 +12,10 @@ export const ContactsSection = styled.section`
 export const ContactsTitle = styled.h2`
     margin: clamp(40px, 6vh, 60px) 0 clamp(30px, 4vh, 60px) 0;
 
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 600;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 100%;
+    font-size: var(--title-section);
+    line-height: 1.2;
     color: #ffffff;
     text-shadow: 0 0 0.8rem #0a0e39;
 
@@ -73,7 +73,7 @@ export const FormLabel = styled.label`
     display: flex;
     align-items: center;
 
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-size: clamp(0.8rem, 2vw, 1rem);
     color: #ffffff;
     text-transform: uppercase;
@@ -98,7 +98,7 @@ export const Input = styled.input`
     color: white;
     outline: none;
 
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-size: clamp(1rem, 2vw, 1.2rem);
 
 `;
@@ -117,7 +117,7 @@ export const Textarea = styled.textarea`
     resize: vertical;
     outline: none;
 
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-size: clamp(1rem, 2vw, 1.2rem);
 `;
 
@@ -140,8 +140,8 @@ export const ContactsLink = styled.a`
     gap: 10px;
     min-height: 52px;
     padding: 6px 0;
-    font-family: Montserrat, sans-serif;
-    font-size: 1rem;
+    font-family: var(--font-family);
+    font-size: var(--text-base);
     letter-spacing: 0.04em;
     color: rgba(255, 255, 255, 0.7);
     align-items: center;
@@ -152,7 +152,7 @@ export const ContactsLink = styled.a`
     svg { transition: color 0.2s ease, transform 0.3s ease; flex-shrink: 0; }
     &:hover, &:focus-visible {
         color: #ff9200;
-        svg { color: #ff9200; transform: scale(1.2); }
+        svg { color: #ff9200; transform: scale(1.08); }
     }
 
     &:focus-visible {
@@ -162,8 +162,9 @@ export const ContactsLink = styled.a`
 `;
 
 export const ContactsIntro = styled.p`
+    font-family: var(--font-family-text);
     max-width: 700px;
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     margin-bottom: 30px;
     text-align: center;
     line-height: 1.6;
@@ -171,6 +172,7 @@ export const ContactsIntro = styled.p`
 `;
 
 export const FormStatus = styled.p<{$isError: boolean}>`
+    font-family: var(--font-family-text);
     width: 100%;
     text-align: center;
     line-height: 1.5;
@@ -182,7 +184,7 @@ export const FormStatus = styled.p<{$isError: boolean}>`
 `;
 
 export const PrivacyNotice = styled.p`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family-text);
     font-size: 0.9rem;
     line-height: 1.6;
     text-align: center;

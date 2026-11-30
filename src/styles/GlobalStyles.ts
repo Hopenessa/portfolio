@@ -49,7 +49,10 @@ export const GlobalStyle = createGlobalStyle`
         padding: 0;
         background: #07070f;
         color: #fff;
-        font-family: 'Montserrat', sans-serif;
+        font-family: var(--font-family);
+        font-size: var(--text-base);
+        font-weight: 400;
+        line-height: var(--leading-body);
     }
 
     a {
@@ -62,13 +65,13 @@ export const GlobalStyle = createGlobalStyle`
         padding: 0;
     }
 
-    button {
+    button, input, textarea {
         font-family: inherit;
     }
 
     &::placeholder {
-        font-family: Montserrat, sans-serif;
-        font-size: 1rem;
+        font-family: var(--font-family);
+        font-size: var(--text-base);
         color: rgba(255, 255, 255, 0.5);
     }
 `;

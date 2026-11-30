@@ -46,7 +46,7 @@ export default function Preview(): JSX.Element {
                             </PreviewLabel>
                             <PreviewName>Hopenessa</PreviewName>
                             <PreviewText>
-                                Custom websites for creatives, independent professionals, and small businesses. Original design and responsive development to showcase your work and help clients get in touch.
+                                I design and build custom websites for creative professionals and small business owners — from distinctive portfolios to business websites with online booking. Thoughtful design, responsive development, and a clear way for clients to get in touch.
                             </PreviewText>
                             <PreviewActions>
                                 <LinkButton href="#projects" onClick={(event) => {event.preventDefault(); scrollToSection("projects");}}>View projects</LinkButton>

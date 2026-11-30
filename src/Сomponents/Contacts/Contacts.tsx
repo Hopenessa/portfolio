@@ -108,7 +108,7 @@ export default function Contacts(): JSX.Element {
                                 <Textarea id="contact-message" placeholder={placeholders.message} onFocus={() => finishField('message')} onInput={() => finishField('message')} name="message" required readOnly={status === 'sending'} onChange={(event) => event.currentTarget.setCustomValidity('')}/>
                             </FormGroup>
                             <PrivacyNotice>
-                                Your email, optional name, and message are sent via EmailJS to my Gmail inbox to respond to your enquiry. Read the <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy (opens in a new tab)</a> for storage details and privacy requests.
+                                Your email, optional name, and message are sent via EmailJS to my Gmail inbox to respond to your enquiry. Read the <a href="./privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> for storage details and privacy requests.
                             </PrivacyNotice>
                             <Button type="submit" disabled={status === 'sending'}>
                                 {status === 'sending' ? 'Sending…' : 'Send message'}

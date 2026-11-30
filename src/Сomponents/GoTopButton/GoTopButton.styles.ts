@@ -23,7 +23,7 @@ export const GoTopButtonWrapper = styled.button`
     transition: transform 0.2s ease, background 0.2s ease;
 
     &:hover {
-        transform: scale(1.1);
+        transform: translateY(-2px);
         background: linear-gradient(45deg, #ff6200 50%, #ffcc00 100%)
     }
 `;

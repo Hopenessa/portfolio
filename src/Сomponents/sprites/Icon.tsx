@@ -35,7 +35,7 @@ const StyledSvg = styled.svg<IconStyledProps>`
 
         &:hover {
             color: #ff9200;
-            transform: scale(1.3);
+            transform: scale(1.08);
         }
     `}
 `;

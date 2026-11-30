@@ -27,24 +27,24 @@ export const FooterIdentity = styled.div`
 `;
 
 export const FooterName = styled.p`
-    font-size: 1.1rem;
+    font-size: var(--text-body);
     font-weight: 600;
     color: #ffffff;
 `;
 
 export const FooterRole = styled.p`
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: rgba(255, 255, 255, 0.6);
 `;
 
 export const Copyright = styled.p`
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: rgba(255, 255, 255, 0.6);
 `;
 
 export const PrivacyLink = styled.a`
-    font-family: Montserrat, sans-serif;
-    font-size: 0.875rem;
+    font-family: var(--font-family);
+    font-size: var(--text-small);
     color: #bfbfcc;
     text-decoration: underline;
     text-underline-offset: 4px;

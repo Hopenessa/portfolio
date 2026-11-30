@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Button = styled.button`
     text-transform: uppercase;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-family-action);
 
     width: auto;
     height: 45px;
@@ -10,9 +10,9 @@ export const Button = styled.button`
     border: none;
     padding: 0 20px;
 
-    color: #0a0e39;
-    font-size: 1rem;
-    font-weight: 600;
+    color: #07070f;
+    font-size: var(--text-base);
+    font-weight: 700;
 
     background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
 
@@ -28,7 +28,7 @@ export const Button = styled.button`
     transition: transform 0.2s ease;
 
     &:hover {
-        transform: scale(1.1);
+        transform: translateY(-2px);
         transform-origin: center;
         background: linear-gradient(90deg, #ffcc00 0%, #ff6200 100%)
     }

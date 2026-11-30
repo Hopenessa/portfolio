@@ -12,11 +12,11 @@ export const ProjectSection = styled.section`
 export const ProjectsTitle = styled.h2`
     text-align: center;
     margin: clamp(30px, 4vw, 50px) 0;
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 600;
     letter-spacing: 0.04em;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 100%;
+    font-size: var(--title-section);
+    line-height: 1.2;
 
     color: #ffffff;
     

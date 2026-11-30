@@ -10,9 +10,9 @@ export const SkillsSection = styled.section`
 `;
 
 export const SkillsTitle = styled.h2`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 600;
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: var(--title-section);
     line-height: 120%;
     letter-spacing: 0.04em;
 
@@ -60,7 +60,7 @@ export const SkillsRow = styled.div`
 `;
 
 export const SkillItem = styled.div`
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
     font-weight: 400;
     letter-spacing: 0.04em;
     min-width: 0;
@@ -69,7 +69,7 @@ export const SkillItem = styled.div`
     align-items: center;
     gap: 10px;
     text-align: center;
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.7);
     overflow-wrap: anywhere;

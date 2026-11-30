@@ -4,13 +4,13 @@ export const ServicesSection = styled.section`
     width: 100%;
     background: #07070f;
     padding: 16px 0 clamp(48px, 6vw, 80px);
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-family);
 `;
 
 export const ServicesTitle = styled.h2`
     color: #ffffff;
     text-align: center;
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-size: var(--title-section);
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: 0.04em;
@@ -49,7 +49,7 @@ export const ServiceItem = styled.li`
 `;
 
 export const ServiceTitle = styled.h3`
-    font-size: 1.25rem;
+    font-size: var(--title-sub);
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.04em;
@@ -58,9 +58,10 @@ export const ServiceTitle = styled.h3`
 `;
 
 export const ServiceText = styled.p`
-    font-size: 1.1rem;
+    font-family: var(--font-family-text);
+    font-size: var(--text-body);
     font-weight: 400;
-    line-height: 1.65;
+    line-height: var(--leading-body);
     letter-spacing: 0.02em;
     color: rgba(255, 255, 255, 0.7);
 `;

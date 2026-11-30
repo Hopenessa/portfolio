@@ -96,8 +96,8 @@ export const MobileNavList = styled.ul`
 
 export const MobileNavItem = styled.a<{ $active?: boolean }>`
     display: inline-block;
-    font-family: Montserrat, sans-serif;
-    font-size: 1rem;
+    font-family: var(--font-family);
+    font-size: var(--text-base);
     font-weight: 600;
     text-transform: uppercase;
 
@@ -107,7 +107,7 @@ export const MobileNavItem = styled.a<{ $active?: boolean }>`
     ${({$active}) => {
         if ($active) {
             return `
-      font-size: 1.3rem;
+      font-weight: 700;
       background: linear-gradient(90deg, #ff6200 0%, #ffcc00 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
