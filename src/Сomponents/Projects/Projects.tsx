@@ -64,14 +64,11 @@ export default function Projects(): JSX.Element {
                 <FlexWrapper $direction="column">
                     <ProjectsTitle>Projects</ProjectsTitle>
                     <ProjectsGrid>
-                        <Fade cascade
-                              damping={0.2}
-                              duration={700}
-                              triggerOnce>
-                            {projects.map(project => (
-                                <Card key={project.title} {...project} />
-                            ))}
-                        </Fade>
+                        {projects.map((project, index) => (
+                            <Fade key={project.title} duration={700} triggerOnce>
+                                <Card {...project} featured={index === 0} />
+                            </Fade>
+                        ))}
                     </ProjectsGrid>
                 </FlexWrapper>
             </Container>

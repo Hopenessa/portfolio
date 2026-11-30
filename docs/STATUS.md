@@ -1,9 +1,10 @@
 # Portfolio — status
 
 ## Goal
-Prepare the existing portfolio for publication; preserve its design while fixing confirmed code, accessibility and deployment issues. Branch: main. Changes are local, not deployed.
+Preview a stronger project showcase in the existing portfolio. Branch: main. Changes are local, not deployed; user committed the preceding design before this experiment.
 
 ## Completed
+- Project layout experiment: Golden Mustang spans both grid columns with a large uncropped preview on the left and summary/actions on the right; Woodland and Film & Theatre sit below in two columns. Featured card stacks below 900px, remaining cards below 680px. Existing text, URLs and details dialogs retained. Lint/build passed; desktop and 390px show no horizontal overflow; featured dialog opens and Escape closes it. Preview screenshot saved in visualization workspace. Next: user compares against committed three-card layout.
 - Scrollbar follow-up: user confirmed gradient/rounding work in Chrome and Firefox shows the solid-colour fallback. Increased Chromium/WebKit track from 12px to 14px and reduced thumb borders from 3px to 2px, giving a 10px visible thumb instead of 6px. Firefox fallback unchanged.
 - Portfolio visual update finished locally. Shared scrollbar styling (including Privacy Policy and scrollable content): dark track, rounded orange/yellow gradient thumb in Chromium/WebKit, solid orange fallback elsewhere; native colours preserved in forced-colour mode. Final lint, TypeScript/build passed. Next: user visual review, then commit/deploy only when requested.
 - About me heading enlarged independently to clamp(2.25rem, 4.8vw, 4rem), retaining its text-width gradient. Contact form privacy link now reads only Privacy Policy; new-tab behaviour retained. TypeScript and diff checks passed.

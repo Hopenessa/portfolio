@@ -1,7 +1,7 @@
-import styled from "styled-components";
+import styled, {css} from "styled-components";
 import {Theme} from "../../../styles/Theme.ts";
 
-export const CardSection = styled.div`
+export const CardSection = styled.div<{$featured?: boolean}>`
     min-height: 500px;
     height: 100%;
 
@@ -10,6 +10,23 @@ export const CardSection = styled.div`
 
     display: flex;
     flex-direction: column;
+
+    ${({$featured}) => $featured && css`
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        align-items: center;
+        padding: clamp(20px, 2.5vw, 32px);
+        gap: clamp(20px, 3vw, 40px);
+
+        & > a { min-width: 0; }
+        & > div { padding: 0; min-width: 0; }
+        & h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+        @media (max-width: 900px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    `}
 
     overflow: hidden;
 

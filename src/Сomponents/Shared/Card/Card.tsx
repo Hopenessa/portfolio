@@ -2,6 +2,7 @@ import {useRef, useState, useId, useEffect} from "react";
 import {createPortal} from "react-dom";
 
 type ProjectCardProps = {
+    featured?: boolean;
     image: string;
     title: string;
     description: string;
@@ -29,6 +30,7 @@ import {
 import {Icon} from "../../sprites/Icon.tsx";
 
 export const Card = ({
+                         featured = false,
                          image,
                          title,
                          description,
@@ -44,7 +46,7 @@ export const Card = ({
     const [detailsOpen, setDetailsOpen] = useState(false);
     return (
         <>
-        <CardSection>
+        <CardSection $featured={featured}>
             <ImageLink  href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer">
