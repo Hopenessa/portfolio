@@ -95,7 +95,25 @@ export const MobileNavList = styled.ul`
 `;
 
 export const MobileNavItem = styled.a<{ $active?: boolean }>`
+    position: relative;
     display: inline-block;
+    transform-origin: left center;
+    scale: ${({$active}) => $active ? 1.1 : 1};
+    transition: scale 0.2s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 28px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #ff6200, #ffcc00);
+        opacity: ${({$active}) => $active ? 1 : 0};
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
     font-family: var(--font-family);
     font-size: var(--text-base);
     font-weight: 600;

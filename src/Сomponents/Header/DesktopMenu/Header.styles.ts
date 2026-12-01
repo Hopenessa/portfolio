@@ -54,8 +54,9 @@ export const HeaderNavList = styled.ul`
 `;
 
 export const HeaderNavItem = styled.a<{ $active?: boolean }>`
+    position: relative;
     font-weight: 600;
-    font-size: var(--text-base);
+    font-size: 0.9375rem;
     cursor: pointer;
     text-transform: uppercase;
     font-family: var(--font-family);
@@ -64,7 +65,23 @@ export const HeaderNavItem = styled.a<{ $active?: boolean }>`
 
     display: block;
 
-    transition: color 0.2s ease;
+    scale: ${({$active}) => $active ? 1.1 : 1};
+    transition: color 0.2s ease, scale 0.2s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        width: 28px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #ff6200, #ffcc00);
+        transform: translateX(-50%);
+        opacity: ${({$active}) => $active ? 1 : 0};
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
 
     ${({$active}) => {
         if ($active) {
