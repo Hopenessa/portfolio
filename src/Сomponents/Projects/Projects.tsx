@@ -11,14 +11,14 @@ const projects = [
     {
         image: GoldenMustangImage,
         title: "Golden Mustang Studio",
-        highlight: "A tattoo artist’s portfolio with online booking, a secure admin dashboard, and a Telegram booking assistant.",
+        highlight: "A tattoo studio site with a curated gallery, live availability, and booking managed through a private dashboard and Telegram.",
         caseStudy: {
-            challenge: "Present the artist’s work and let clients arrange sessions and consultations online.",
-            work: "Created the visual design, responsive frontend, booking backend, admin dashboard, and Telegram integration.",
-            result: "A live website bringing the portfolio, availability, booking requests, and appointment management together."
+            challenge: "Show Grace Darling’s gothic tattoo work and make it easy to request a consultation or a session.",
+            work: "Designed the responsive site and zoomable gallery, built the booking API and studio dashboard, and integrated Telegram notifications.",
+            result: "Clients can check available times and send a request. The studio manages its schedule and requests in one place."
         },
-        description: "A custom tattoo artist’s portfolio, designed and built from scratch with a complete appointment management system. Features a responsive layout, an interactive gallery, session booking, consultation requests, and live availability. Includes a secure admin dashboard and a Telegram bot for booking notifications, confirmations, rescheduling, and reminders.",
-        techStack: "React, TypeScript, styled-components, Vite, Node.js, SQLite, Telegram Bot API.",
+        description: "A custom full-stack website for Golden Mustang Studio. The responsive gallery shows tattoo work at full size with zoom and keyboard navigation. Clients can see live availability and request a session or consultation. A private dashboard manages the studio’s calendar and requests, with Telegram notifications and appointment reminders.",
+        techStack: "React, TypeScript, styled-components, Vite, Node.js, SQLite, Telegram Bot API, Cloudflare Turnstile, Nginx.",
         liveUrl: "https://goldenmustangstudio.com/",
         codeUrl: "https://github.com/Hopenessa/tattoo-studio-fullstack-demo",
         liveLabel: "Live Website",
