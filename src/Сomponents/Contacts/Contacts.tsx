@@ -13,6 +13,7 @@ import {ContactsTitle, FormWrapper, FormLabel, Input, Textarea} from "./Contacts
 import {Button} from "../Shared/Button.ts";
 import React, {ElementRef, useRef, useState} from "react";
 import {useTypingPlaceholders} from "./useTypingPlaceholders.ts";
+import {Theme} from "../../styles/Theme.ts";
 
 const icons = [
     {
@@ -37,6 +38,17 @@ const icons = [
     }
 ];
 
+
+const keepFieldBelowMobileMenu = (target: EventTarget) => {
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return;
+    if (!window.matchMedia(Theme.media.mobile).matches) return;
+
+    window.requestAnimationFrame(() => {
+        if (document.activeElement !== target) return;
+        const top = target.getBoundingClientRect().top;
+        if (top < 76) window.scrollBy({top: top - 112, behavior: 'instant'});
+    });
+};
 
 export default function Contacts(): JSX.Element {
     const form = useRef<ElementRef<'form'>>(null);
@@ -72,7 +84,7 @@ export default function Contacts(): JSX.Element {
         <ContactsSection id="contacts">
             <Container>
                     <FlexWrapper $direction="column">
-                        <ContactsTitle>Contact me</ContactsTitle>
+                        <ContactsTitle tabIndex={-1} data-section-focus>Contact me</ContactsTitle>
                         <ContactsIntro>Have a project in mind? I’d love to hear about it. Use the form below or message me on Telegram, Instagram, or WhatsApp — whichever works best for you.</ContactsIntro>
                         <ContactsLinks>
                             {icons.map(({id, url, label}) => (
@@ -91,9 +103,16 @@ export default function Contacts(): JSX.Element {
                                 </ContactsItem>
                             ))}
                         </ContactsLinks>
-                        <FormWrapper ref={form} onSubmit={sendEmail} aria-busy={status === 'sending'} onInput={() => {
-                            if (status === 'success' || status === 'error') setStatus('idle');
-                        }}>
+                        <FormWrapper
+                            ref={form}
+                            onSubmit={sendEmail}
+                            aria-busy={status === 'sending'}
+                            onFocusCapture={event => keepFieldBelowMobileMenu(event.target)}
+                            onInvalidCapture={event => keepFieldBelowMobileMenu(event.target)}
+                            onInput={() => {
+                                if (status === 'success' || status === 'error') setStatus('idle');
+                            }}
+                        >
                             <FormGroup>
                                 <FormLabel htmlFor="contact-email">Email (required)</FormLabel>
                                 <Input id="contact-email" type="email" autoComplete="email" placeholder={placeholders.email} onFocus={() => finishField('email')} onInput={() => finishField('email')} name="email" required readOnly={status === 'sending'}/>

@@ -89,8 +89,11 @@ export default function BurgerHeader(): JSX.Element {
                                 aria-current={active === id ? "location" : undefined}
                                 onClick={(event) => {
                                     event.preventDefault();
-                                    scrollToSection(id);
-                                    closeMenu()
+                                    if (scrollToSection(id)) {
+                                        setMenuIsOpen(false);
+                                    } else {
+                                        closeMenu();
+                                    }
                                 }}
                             >
                                 {label}

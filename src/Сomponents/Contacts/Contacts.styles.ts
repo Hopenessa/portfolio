@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import {Theme} from "../../styles/Theme.ts";
 
 export const ContactsSection = styled.section`
     width: 100%;
@@ -55,6 +56,12 @@ export const FormWrapper = styled.form`
         opacity: 0.65;
         cursor: wait;
         transform: none;
+    }
+
+    @media ${Theme.media.mobile} {
+        input, textarea {
+            scroll-margin-top: 112px;
+        }
     }
 
     input:focus-visible, textarea:focus-visible, button:focus-visible {
