@@ -28,13 +28,13 @@ const projects = [
     {
         image: WoodlandKreaturesImage,
         title: "Woodland Kreatures",
-        highlight: "An enchanted woodland portfolio with a bespoke illustrated atmosphere and an interactive art doll gallery.",
+        highlight: "An illustrated woodland portfolio for handmade art dolls, with animated fireflies and a gallery of eight creatures.",
         caseStudy: {
-            challenge: "Give handmade art dolls a distinctive home where visitors can explore the creator’s work.",
-            work: "Designed the website and custom background, built the responsive gallery, firefly effects, and keyboard-friendly image viewer.",
-            result: "An atmospheric portfolio with an automatic gallery and navigation adapted for mobile screens."
+            challenge: "Give Sandy Darling's handmade art dolls a distinctive home and make it easy to browse the collection or get in touch.",
+            work: "Designed the illustrated forest and firefly animation, then built a featured desktop gallery, manual browsing on mobile, and a keyboard-friendly photo viewer.",
+            result: "Visitors can reveal all eight works, see each photograph uncropped, and find separate paths to the Etsy shop and custom inquiries."
         },
-        description: "A portfolio website for an art doll creator, designed and built from scratch around an enchanted woodland theme. Features a custom background created specifically for the project, softly twinkling fireflies, an automatic gallery, and an image viewer with keyboard navigation. Includes a responsive layout and mobile navigation.",
+        description: "A custom portfolio for Sandy Darling's handmade art dolls. An illustrated night forest with animated fireflies leads into three featured works on desktop and a manually browsable gallery on mobile. Visitors can reveal all eight works, view uncropped photographs with keyboard controls, shop available pieces on Etsy, or email Sandy about a custom creature.",
         techStack: "React, TypeScript, styled-components, Vite.",
         liveUrl: "https://hopenessa.github.io/Woodland_Kreatures/",
         codeUrl: "https://github.com/Hopenessa/Woodland_Kreatures"
