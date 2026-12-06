@@ -45,9 +45,9 @@ const serviceGroups = [
 
 export default function Services(): JSX.Element {
     return (
-        <ServicesSection data-section="services" aria-labelledby="services-title">
+        <ServicesSection aria-labelledby="services-title">
             <Container>
-                <ServicesTitle tabIndex={-1} data-section-focus id="services-title">What I can build for you</ServicesTitle>
+                <ServicesTitle id="services-title">What I can build for you</ServicesTitle>
                 {serviceGroups.map(group => (
                     <ServiceGroup key={group.id} aria-labelledby={group.id}>
                         <GroupTitle id={group.id}>{group.title}</GroupTitle>

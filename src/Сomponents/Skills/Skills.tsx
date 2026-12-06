@@ -1,3 +1,4 @@
+import Services from "../Services/Services.tsx";
 import {
     SkillsSection,
     SkillsRow,
@@ -85,6 +86,7 @@ export default function Skills(): JSX.Element {
                     ))}
                 </SkillsRow>
             </Container>
+            <Services/>
         </SkillsSection>
     );
 }
