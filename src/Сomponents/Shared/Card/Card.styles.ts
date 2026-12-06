@@ -2,6 +2,7 @@ import styled, {css} from "styled-components";
 import {Theme} from "../../../styles/Theme.ts";
 
 export const CardSection = styled.div<{$featured?: boolean}>`
+    scroll-margin-top: 90px;
     min-height: 0;
     height: 100%;
 

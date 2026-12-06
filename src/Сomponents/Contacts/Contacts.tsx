@@ -81,7 +81,7 @@ export default function Contacts(): JSX.Element {
         }
     }
     return (
-        <ContactsSection id="contacts">
+        <ContactsSection data-section="contacts">
             <Container>
                     <FlexWrapper $direction="column">
                         <ContactsTitle tabIndex={-1} data-section-focus>Contact me</ContactsTitle>

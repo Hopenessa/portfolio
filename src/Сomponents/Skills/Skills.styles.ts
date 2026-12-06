@@ -3,89 +3,93 @@ import styled from "styled-components";
 export const SkillsSection = styled.section`
     width: 100%;
     background: #07070f;
-
-    display: flex;
-    
-    
+    padding: clamp(24px, 4vw, 52px) 0 clamp(42px, 6vw, 80px);
 `;
 
 export const SkillsTitle = styled.h2`
     font-family: var(--font-family);
     font-weight: 600;
     font-size: var(--title-section);
-    line-height: 120%;
+    line-height: 1.2;
     letter-spacing: 0.04em;
-
-    color: #ffffff;
-
+    color: #fff;
     text-align: center;
-    margin: clamp(30px, 4vw, 50px) 0 48px;
-    position: relative;
+    margin: 0 0 clamp(32px, 4vw, 48px);
 
     &::after {
         content: "";
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -15px;
+        display: block;
         width: 100px;
         height: 4px;
+        margin: 14px auto 0;
         border-radius: 2px;
         background: linear-gradient(90deg, #ff6200, #ffcc00);
     }
 `;
 
 export const SkillsRow = styled.div`
-    display: grid;
     width: 100%;
-    max-width: 740px;
-    margin: 0 auto;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 26px 14px;
-    padding: 12px 0 48px;
+    border-top: 1px solid #ffffff26;
+`;
 
-    @media (max-width: 760px) {
-        grid-template-columns: repeat(4, 1fr);
-        justify-content: center;
+export const SkillGroup = styled.div`
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 12px clamp(20px, 5vw, 64px);
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid #ffffff26;
+
+    h3 {
+        margin: 0 0 7px;
+        color: #fff;
+        font-size: var(--title-sub);
+        line-height: 1.25;
     }
 
-    @media (max-width: 500px) {
-        grid-template-columns: repeat(3, 1fr);
-        justify-content: center;
+    p {
+        margin: 0;
+        max-width: 46ch;
+        font-family: var(--font-family-text);
+        font-size: var(--text-body);
+        line-height: var(--leading-body);
+        color: #ffffffbd;
     }
 
-    @media (max-width: 350px) {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 680px) {
+        grid-template-columns: minmax(0, 1fr);
     }
 `;
 
-export const SkillItem = styled.div`
-    font-family: var(--font-family);
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    min-width: 0;
+export const SkillList = styled.ul`
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+`;
+
+export const SkillItem = styled.li`
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    text-align: center;
+    min-width: 0;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid #ffffff26;
+    color: #fff;
+    font-family: var(--font-family-text);
     font-size: var(--text-base);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.35;
     overflow-wrap: anywhere;
-    svg { max-width: 100%; }
+
+    span[aria-hidden] { display: flex; flex: none; }
 `;
 
 export const SkillLogo = styled.img`
     display: block;
-    width: 72px;
-    height: 72px;
-    max-width: 100%;
+    width: 18px;
+    height: 18px;
+    flex: none;
     object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.5;
 `;
-
-
-
-

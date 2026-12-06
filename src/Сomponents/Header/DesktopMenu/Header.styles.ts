@@ -53,7 +53,11 @@ export const HeaderNavList = styled.ul`
     list-style: none;
 `;
 
-export const HeaderNavItem = styled.a<{ $active?: boolean }>`
+export const HeaderNavItem = styled.button<{ $active?: boolean }>`
+    padding: 0;
+    border: 0;
+    background: transparent;
+    line-height: inherit;
     position: relative;
     font-weight: 600;
     font-size: 0.9375rem;

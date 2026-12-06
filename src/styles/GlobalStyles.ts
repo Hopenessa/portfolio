@@ -10,9 +10,11 @@ export const GlobalStyle = createGlobalStyle`
         font-size: 100%;
     }
 
-    section[id] { scroll-margin-top: 90px; }
+    section[data-section] { scroll-margin-top: 90px; }
 
     .skip-link {
+        font: inherit;
+        cursor: pointer;
         position: fixed;
         top: 12px;
         left: 12px;

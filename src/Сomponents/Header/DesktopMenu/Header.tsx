@@ -30,10 +30,10 @@ export default function Header(): JSX.Element {
                             {navigationItems.map(({id, label}) => (
                                 <li key={id}>
                                     <HeaderNavItem
-                                        href={`#${id}`}
+                                        type="button"
                                         $active={active === id}
                                         aria-current={active === id ? "location" : undefined}
-                                        onClick={event => {event.preventDefault(); scrollToSection(id);}}
+                                        onClick={() => scrollToSection(id)}
                                     >
                                         {label}
                                     </HeaderNavItem>

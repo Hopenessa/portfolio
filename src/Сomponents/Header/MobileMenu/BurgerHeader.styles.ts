@@ -94,7 +94,11 @@ export const MobileNavList = styled.ul`
     padding: 0;
 `;
 
-export const MobileNavItem = styled.a<{ $active?: boolean }>`
+export const MobileNavItem = styled.button<{ $active?: boolean }>`
+    padding: 0;
+    border: 0;
+    background: transparent;
+    line-height: inherit;
     position: relative;
     display: inline-block;
     transform-origin: left center;

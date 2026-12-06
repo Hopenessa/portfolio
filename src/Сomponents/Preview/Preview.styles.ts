@@ -103,8 +103,13 @@ export const PreviewText = styled.p`
     line-height: var(--leading-body);
     letter-spacing: 0.01em;
     color: #ffffff;
+    [data-preview-copy="mobile"] { display: none; }
+
     @media ${Theme.media.mobile} {
         font-size: var(--text-body);
+
+        [data-preview-copy="wide"] { display: none; }
+        [data-preview-copy="mobile"] { display: inline; }
     }
 `;
 
@@ -126,7 +131,9 @@ export const PreviewActions = styled.div`
     margin-top: 24px;
 `;
 
-export const LinkButton = styled.a<{$secondary?: boolean}>`
+export const PreviewButton = styled.button<{$secondary?: boolean}>`
+    border: 0;
+    line-height: inherit;
     text-transform: uppercase;
     font-family: var(--font-family-action);
 

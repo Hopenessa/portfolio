@@ -9,15 +9,16 @@ import {MotionFade as Fade} from "../Shared/MotionFade.tsx";
 
 const projects = [
     {
+        id: "project-golden-mustang",
         image: GoldenMustangImage,
         title: "Golden Mustang Studio",
-        highlight: "A tattoo studio site with a curated gallery, live availability, and booking managed through a private dashboard and Telegram.",
+        highlight: "A tattoo studio site with a curated gallery, online booking requests, and appointment management via a private dashboard or Telegram.",
         caseStudy: {
             challenge: "Show Grace Darling’s gothic tattoo work and make it easy to request a consultation or a session.",
-            work: "Designed the responsive site and zoomable gallery, built the booking API and studio dashboard, and integrated Telegram notifications.",
-            result: "Clients can check available times and send a request. The studio manages its schedule and requests in one place."
+            work: "Designed the responsive site and a zoomable gallery with keyboard navigation. Built the booking API, a private dashboard, and a Telegram bot.",
+            result: "Clients can request a session or consultation through the booking form. The dashboard holds the full schedule. In Telegram, the studio gets notifications and reminders and can confirm, reschedule, or cancel appointments."
         },
-        description: "A custom full-stack website for Golden Mustang Studio. The responsive gallery shows tattoo work at full size with zoom and keyboard navigation. Clients can see live availability and request a session or consultation. A private dashboard manages the studio’s calendar and requests, with Telegram notifications and appointment reminders.",
+        description: "Clients can go from browsing Grace Darling's tattoo work to requesting an appointment on the same site.",
         techStack: "React, TypeScript, styled-components, Vite, Node.js, SQLite, Telegram Bot API, Cloudflare Turnstile, Nginx.",
         liveUrl: "https://goldenmustangstudio.com/",
         codeUrl: "https://github.com/Hopenessa/tattoo-studio-fullstack-demo",
@@ -26,6 +27,7 @@ const projects = [
         codeNote: "Links to the demo repository."
     },
     {
+        id: "project-woodland-kreatures",
         image: WoodlandKreaturesImage,
         title: "Woodland Kreatures",
         highlight: "An illustrated woodland portfolio for handmade art dolls, with animated fireflies and a gallery of eight creatures.",
@@ -34,21 +36,22 @@ const projects = [
             work: "Designed the illustrated forest and firefly animation, then built a featured desktop gallery, manual browsing on mobile, and a keyboard-friendly photo viewer.",
             result: "Visitors can reveal all eight works, see each photograph uncropped, and find separate paths to the Etsy shop and custom inquiries."
         },
-        description: "A custom portfolio for Sandy Darling's handmade art dolls. An illustrated night forest with animated fireflies leads into three featured works on desktop and a manually browsable gallery on mobile. Visitors can reveal all eight works, view uncropped photographs with keyboard controls, shop available pieces on Etsy, or email Sandy about a custom creature.",
+        description: "An illustrated field album for Sandy Darling's handmade woodland creatures.",
         techStack: "React, TypeScript, styled-components, Vite.",
         liveUrl: "https://hopenessa.github.io/Woodland_Kreatures/",
         codeUrl: "https://github.com/Hopenessa/Woodland_Kreatures"
     },
     {
+        id: "project-film-theatre",
         image: FilmTheatreImage,
         title: "Film & Theatre Portfolio",
         highlight: "A cinematic director and writer portfolio with film showcases and a comfortable, adjustable PDF script reader.",
         caseStudy: {
             challenge: "Present film and theatre work alongside scripts that visitors can read directly on the website.",
-            work: "Created the graphite-and-gold design, responsive film showcase, and PDF reader with zoom and reading adjustments.",
+            work: "Created the graphite-and-gold design, a responsive film showcase, and a PDF reader with fullscreen, zoom, and reading controls.",
             result: "A portfolio combining films and screenplays, with keyboard navigation, screen reader support, and SEO metadata."
         },
-        description: "A portfolio for a film and theatre director and writer, designed and built from scratch with a cinematic graphite-and-gold palette. Features a responsive layout, an interactive film showcase, and a PDF script reader with fullscreen viewing, zoom, and reading adjustments. Includes subtle animations, keyboard navigation, screen reader support, and SEO metadata.",
+        description: "A portfolio that brings films and screenplays together in one place.",
         techStack: "React, TypeScript, styled-components, Vite, PDF.js.",
         liveUrl: "https://hopenessa.github.io/grace_films_portfolio/",
         codeUrl: "https://github.com/Hopenessa/grace_films_portfolio"
@@ -59,10 +62,10 @@ const projects = [
 
 export default function Projects(): JSX.Element {
     return (
-        <ProjectSection id="projects">
+        <ProjectSection data-section="projects">
             <Container>
                 <FlexWrapper $direction="column">
-                    <ProjectsTitle>Projects</ProjectsTitle>
+                    <ProjectsTitle tabIndex={-1} data-section-focus>Projects</ProjectsTitle>
                     <ProjectsGrid>
                         {projects.map((project, index) => (
                             <Fade key={project.title} duration={700} triggerOnce>

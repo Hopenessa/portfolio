@@ -10,20 +10,20 @@ import {FlexWrapper} from "../Shared/FlexWrapper.ts";
 
 export default function Description() {
     return (
-        <DescriptionSection id="about-me">
+        <DescriptionSection data-section="about-me">
             <Frame id="Frame" viewBox="0 0 1894 74" svgColor="#07070f" isLookUp={false} flippedHorizontal={true}
                    Top="-1px"/>
             <Container>
 
                 <FlexWrapper $direction="column">
                     <ContentWrapper>
-                            <DescriptionTitle>About me</DescriptionTitle>
+                            <DescriptionTitle tabIndex={-1} data-section-focus>About me</DescriptionTitle>
                             <DescriptionText>
-                                Hi, I’m Nadezhda, a frontend developer based in Russia. I create websites for people who want to share their work, introduce their business, or build an online presence.
+                                Hi, I'm Nadezhda, a frontend developer based in Russia. Design is the part of building a website I look forward to most.
                                 {"\n\n"}
-                                I enjoy both the visual and technical sides of building a website. I can develop an original design around your ideas or work from a design you already have, paying attention to layout, typography, imagery, and how everything works across different screen sizes.
+                                I love trying a few different layouts, moving things around, and seeing how a change in type or spacing can make the whole page feel different. Sometimes that means adding a detail; sometimes the better idea is to take something out.
                                 {"\n\n"}
-                                I work with React, TypeScript, and styled-components, and continue to develop my skills through practical projects. I’m open to freelance projects and collaboration, and would love to hear what you have in mind.
+                                For me, building a site is a creative process. My favorite moment is when a page stops feeling like a collection of sections and starts feeling like it belongs to the person it was made for.
                             </DescriptionText>
                     </ContentWrapper>
 

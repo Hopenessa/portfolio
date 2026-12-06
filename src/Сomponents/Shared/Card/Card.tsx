@@ -3,6 +3,7 @@ import {createPortal} from "react-dom";
 
 type ProjectCardProps = {
     featured?: boolean;
+    id: string;
     image: string;
     title: string;
     description: string;
@@ -31,6 +32,7 @@ import {Icon} from "../../sprites/Icon.tsx";
 
 export const Card = ({
                          featured = false,
+                         id,
                          image,
                          title,
                          description,
@@ -46,7 +48,7 @@ export const Card = ({
     const [detailsOpen, setDetailsOpen] = useState(false);
     return (
         <>
-        <CardSection $featured={featured}>
+        <CardSection id={id} tabIndex={-1} aria-labelledby={`${id}-title`} $featured={featured}>
             <ImageLink  href={liveUrl}
                         target="_blank"
                         rel="noopener noreferrer">
@@ -55,11 +57,10 @@ export const Card = ({
             </ImageLink>
 
             <CardBody>
-                <CardTitle>{title}</CardTitle>
+                <CardTitle id={`${id}-title`}>{title}</CardTitle>
                 <CardRole>Design & Development</CardRole>
                 <CardHighlight>{highlight}</CardHighlight>
                 <ProjectDetails type="button" aria-haspopup="dialog" aria-label={`Explore ${title}`} onClick={() => setDetailsOpen(true)}>Explore the project →</ProjectDetails>
-                {techStack && <CardText style={{ marginTop: "16px" }}>Tech stack: {techStack}</CardText>}
 
                 <CardLinks>
                     <CardLink href={liveUrl} target="_blank" rel="noopener noreferrer">
@@ -74,12 +75,12 @@ export const Card = ({
                 </CardLinks>
             </CardBody>
         </CardSection>
-        {detailsOpen && <ProjectOverview title={title} description={description} caseStudy={caseStudy} onClose={() => setDetailsOpen(false)} />}
+        {detailsOpen && <ProjectOverview title={title} description={description} caseStudy={caseStudy} techStack={techStack} onClose={() => setDetailsOpen(false)} />}
         </>
     );
 };
 
-function ProjectOverview({title, description, caseStudy, onClose}: Pick<ProjectCardProps, 'title' | 'description' | 'caseStudy'> & {onClose: () => void}) {
+function ProjectOverview({title, description, caseStudy, techStack, onClose}: Pick<ProjectCardProps, 'title' | 'description' | 'caseStudy' | 'techStack'> & {onClose: () => void}) {
     const dialog = useRef<HTMLDialogElement>(null);
     const titleId = useId();
     useEffect(() => {
@@ -110,6 +111,7 @@ function ProjectOverview({title, description, caseStudy, onClose}: Pick<ProjectC
             <StudyText><strong>The brief</strong>{caseStudy.challenge}</StudyText>
             <StudyText><strong>My contribution</strong>{caseStudy.work}</StudyText>
             <StudyText><strong>The result</strong>{caseStudy.result}</StudyText>
+            {techStack && <StudyText><strong>Tech stack</strong>{techStack}</StudyText>}
         </ProjectDialog>, document.body
     );
 }

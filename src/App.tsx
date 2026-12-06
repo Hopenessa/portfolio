@@ -14,14 +14,18 @@ function App() {
     return (
         <div className="App">
             <GlobalStyle />
-            <a className="skip-link" href="#main-content" onClick={() => document.getElementById('main-content')?.focus({preventScroll: true})}>Skip to main content</a>
+            <button className="skip-link" type="button" onClick={() => {
+                const main = document.getElementById("main-content");
+                main?.focus({preventScroll: true});
+                main?.scrollIntoView({behavior: "instant", block: "start"});
+            }}>Skip to main content</button>
             <Header/>
             <BurgerHeader/>
             <main id="main-content" tabIndex={-1}>
             <Preview/>
             <Projects/>
-            <Skills/>
             <Services/>
+            <Skills/>
             <Description/>
             <Contacts/>
             </main>

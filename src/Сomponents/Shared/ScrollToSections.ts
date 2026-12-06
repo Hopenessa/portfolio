@@ -1,5 +1,8 @@
+export const getSection = (id: string) =>
+    document.querySelector<HTMLElement>('[data-section="' + CSS.escape(id) + '"]');
+
 export const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
+    const el = getSection(id);
     if (!el) return false;
 
     const focusTarget = el.querySelector<HTMLElement>('[data-section-focus]');

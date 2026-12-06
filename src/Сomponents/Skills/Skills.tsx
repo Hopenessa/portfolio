@@ -1,13 +1,11 @@
 import {
     SkillsSection,
     SkillsRow,
-    SkillsTitle, SkillItem, SkillLogo
+    SkillsTitle, SkillGroup, SkillList, SkillItem, SkillLogo
 } from "./Skills.styles.ts";
 
 import {Icon} from "../sprites/Icon.tsx";
 import {Container} from "../Shared/Container.ts";
-import {FlexWrapper} from "../Shared/FlexWrapper.ts";
-import {MotionFade as Fade} from "../Shared/MotionFade.tsx";
 import nodeLogo from '../../assets/images/nodedotjs.svg';
 import sqliteLogo from '../../assets/images/sqlite.svg';
 import telegramLogo from '../../assets/images/telegram.svg';
@@ -40,32 +38,52 @@ const icons = [
 
 ];
 
+const groups = [
+    {
+        title: "Front-end development",
+        description: "I build reusable sections that work across screen sizes, with keyboard navigation in mind.",
+        tools: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "styled-components", "Sass", "Bootstrap"],
+    },
+    {
+        title: "Features & integrations",
+        description: "I build booking systems and in-page PDF readers, and connect Telegram bots to websites so teams can handle routine admin tasks from chat.",
+        tools: ["Node.js", "SQLite", "Telegram Bot API", "PDF.js"],
+    },
+    {
+        title: "Design & development workflow",
+        description: "I can work from a Figma design and keep changes organized so the site is easier to update later.",
+        tools: ["Figma", "Git", "GitHub", "Vite", "VS Code", "WebStorm"],
+    },
+];
 
 export default function Skills(): JSX.Element {
     return (
-        <SkillsSection id = "skills">
+        <SkillsSection data-section="skills" aria-labelledby="skills-title">
             <Container>
-                <FlexWrapper $direction="column">
-                    <SkillsTitle>My skills</SkillsTitle>
-                    <Fade duration={900} triggerOnce fraction={0.5} style={{width: '100%'}}>
-                        <SkillsRow>
-                            {icons.map(icon => (
-                                <SkillItem key={icon.id}>
-                                    <span aria-hidden="true">
-                                        <Icon id={icon.id} width={72} height={72} viewBox={icon.viewBox} iconHover="none" iconColor="#FFFFFF7F" />
-                                    </span>
-                                    <span>{icon.id === 'styledComponentsSvg' ? <>styled-<br />components</> : icon.label}</span>
-                                </SkillItem>
-                            ))}
-                            {additionalSkills.map(skill => (
-                                <SkillItem key={skill.label}>
-                                    <SkillLogo src={skill.image} alt="" width={72} height={72} />
-                                    <span>{skill.label}</span>
-                                </SkillItem>
-                            ))}
-                        </SkillsRow>
-                    </Fade>
-                </FlexWrapper>
+                <SkillsTitle tabIndex={-1} data-section-focus id="skills-title">My skills</SkillsTitle>
+                <SkillsRow>
+                    {groups.map(group => (
+                        <SkillGroup key={group.title}>
+                            <div>
+                                <h3>{group.title}</h3>
+                                <p>{group.description}</p>
+                            </div>
+                            <SkillList>
+                                {group.tools.map(label => {
+                                    const icon = icons.find(item => item.label === label);
+                                    const skill = additionalSkills.find(item => item.label === label);
+                                    return (
+                                        <SkillItem key={label}>
+                                            {icon && <span aria-hidden="true"><Icon id={icon.id} width={18} height={18} viewBox={icon.viewBox} iconHover="none" iconColor="#FFFFFF" /></span>}
+                                            {skill && <SkillLogo src={skill.image} alt="" width={18} height={18} />}
+                                            {label}
+                                        </SkillItem>
+                                    );
+                                })}
+                            </SkillList>
+                        </SkillGroup>
+                    ))}
+                </SkillsRow>
             </Container>
         </SkillsSection>
     );

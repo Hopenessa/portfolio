@@ -84,11 +84,10 @@ export default function BurgerHeader(): JSX.Element {
                         {navigationItems.map(({id, label}) => (
                             <li key={id}>
                             <MobileNavItem
-                                href={`#${id}`}
+                                type="button"
                                 $active={active === id}
                                 aria-current={active === id ? "location" : undefined}
-                                onClick={(event) => {
-                                    event.preventDefault();
+                                onClick={() => {
                                     if (scrollToSection(id)) {
                                         setMenuIsOpen(false);
                                     } else {

@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {navigationItems} from './navigation.ts';
+import {getSection} from './ScrollToSections.ts';
 
 export function useActiveSection() {
     const [active, setActive] = useState('home');
@@ -11,7 +12,7 @@ export function useActiveSection() {
             const marker = Math.min(window.innerHeight * 0.3, 180);
             let current = 'home';
             for (const {id} of navigationItems) {
-                const section = document.getElementById(id);
+                const section = getSection(id);
                 if (section && section.getBoundingClientRect().top <= marker) current = id;
             }
             if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'contacts';

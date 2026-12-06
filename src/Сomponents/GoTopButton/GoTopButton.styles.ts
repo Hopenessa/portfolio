@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import {Theme} from "../../styles/Theme";
 
 export const GoTopButtonWrapper = styled.button`
     position: fixed;
@@ -21,6 +22,10 @@ export const GoTopButtonWrapper = styled.button`
     z-index: 1000;
 
     transition: transform 0.2s ease, background 0.2s ease;
+
+    @media ${Theme.media.mobile} {
+        display: none;
+    }
 
     &:hover {
         transform: translateY(-2px);
