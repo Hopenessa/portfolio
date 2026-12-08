@@ -42,17 +42,14 @@ const icons = [
 const groups = [
     {
         title: "Front-end development",
-        description: "I build reusable sections that work across screen sizes, with keyboard navigation in mind.",
         tools: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "styled-components", "Sass", "Bootstrap"],
     },
     {
         title: "Features & integrations",
-        description: "I build booking systems and in-page PDF readers, and connect Telegram bots to websites so teams can handle routine admin tasks from chat.",
         tools: ["Node.js", "SQLite", "Telegram Bot API", "PDF.js"],
     },
     {
         title: "Design & development workflow",
-        description: "I can work from a Figma design and keep changes organized so the site is easier to update later.",
         tools: ["Figma", "Git", "GitHub", "Vite", "VS Code", "WebStorm"],
     },
 ];
@@ -65,10 +62,7 @@ export default function Skills(): JSX.Element {
                 <SkillsRow>
                     {groups.map(group => (
                         <SkillGroup key={group.title}>
-                            <div>
-                                <h3>{group.title}</h3>
-                                <p>{group.description}</p>
-                            </div>
+                            <h3>{group.title}</h3>
                             <SkillList>
                                 {group.tools.map(label => {
                                     const icon = icons.find(item => item.label === label);

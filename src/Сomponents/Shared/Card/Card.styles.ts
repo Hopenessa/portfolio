@@ -117,17 +117,6 @@ export const CardText = styled.p`
 
 `;
 
-export const CardRole = styled.p`
-    font-family: var(--font-family);
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: 1.5;
-    margin-bottom: 10px;
-`;
-
 export const CardHighlight = styled.p`
     font-family: var(--font-family-text);
     font-weight: 400;
@@ -145,16 +134,28 @@ export const ProjectDetails = styled.button`
     letter-spacing: 0.04em;
     line-height: 1.5;
     align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 0;
     padding: 8px 0;
-    background: linear-gradient(90deg, #ff6200, #ffcc00);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: transparent;
     color: #ff9200;
     cursor: pointer;
     margin-bottom: 8px;
-    &:hover { text-decoration: underline; text-decoration-color: #ff9200; text-underline-offset: 5px; }
+    svg { flex: none; }
+
+    span {
+        background: linear-gradient(90deg, #ff6200, #ffcc00);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+        span { background: none; -webkit-text-fill-color: currentColor; }
+    }
+
+    &:hover span { text-decoration: underline; text-decoration-color: #ff9200; text-underline-offset: 5px; }
 `;
 
 export const ProjectDialog = styled.dialog`

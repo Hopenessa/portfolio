@@ -12,7 +12,7 @@ const projects = [
         id: "project-golden-mustang",
         image: GoldenMustangImage,
         title: "Golden Mustang Studio",
-        highlight: "A tattoo studio site with a curated gallery, online booking requests, and appointment management via a private dashboard or Telegram.",
+        highlight: "Clients can request a tattoo session online. The studio can manage appointments from a private dashboard or through Telegram.",
         caseStudy: {
             challenge: "Show Grace Darling’s gothic tattoo work and make it easy to request a consultation or a session.",
             work: "Designed the responsive site and a zoomable gallery with keyboard navigation. Built the booking API, a private dashboard, and a Telegram bot.",
@@ -30,7 +30,7 @@ const projects = [
         id: "project-woodland-kreatures",
         image: WoodlandKreaturesImage,
         title: "Woodland Kreatures",
-        highlight: "An illustrated woodland portfolio for handmade art dolls, with animated fireflies and a gallery of eight creatures.",
+        highlight: "A gallery for Sandy Darling’s handmade art dolls, set in an illustrated forest with animated fireflies and a photo viewer for the smallest details.",
         caseStudy: {
             challenge: "Give Sandy Darling's handmade art dolls a distinctive home and make it easy to browse the collection or get in touch.",
             work: "Designed the illustrated forest and firefly animation, then built a featured desktop gallery, manual browsing on mobile, and a keyboard-friendly photo viewer.",
@@ -45,7 +45,7 @@ const projects = [
         id: "project-film-theatre",
         image: FilmTheatreImage,
         title: "Film & Theatre Portfolio",
-        highlight: "A cinematic director and writer portfolio with film showcases and a comfortable, adjustable PDF script reader.",
+        highlight: "Watch Grace Darling’s films and read her screenplays on the same site, with zoom and fullscreen controls for the scripts.",
         caseStudy: {
             challenge: "Present film and theatre work alongside scripts that visitors can read directly on the website.",
             work: "Created the graphite-and-gold design, a responsive film showcase, and a PDF reader with fullscreen, zoom, and reading controls.",

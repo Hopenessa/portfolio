@@ -34,27 +34,19 @@ export const SkillsRow = styled.div`
 
 export const SkillGroup = styled.div`
     display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    gap: 12px clamp(20px, 5vw, 64px);
-    align-items: start;
-    padding: 20px 0;
+    grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+    gap: 10px clamp(20px, 5vw, 64px);
+    align-items: baseline;
+    padding: clamp(14px, 1.5vw, 20px) 0;
     border-bottom: 1px solid #ffffff26;
 
     h3 {
-        margin: 0 0 7px;
+        margin: 0;
         color: #fff;
         font-size: var(--title-sub);
         line-height: 1.25;
     }
 
-    p {
-        margin: 0;
-        max-width: 46ch;
-        font-family: var(--font-family-text);
-        font-size: var(--text-body);
-        line-height: var(--leading-body);
-        color: #ffffffbd;
-    }
 
     @media (max-width: 680px) {
         grid-template-columns: minmax(0, 1fr);
@@ -64,7 +56,7 @@ export const SkillGroup = styled.div`
 export const SkillList = styled.ul`
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 8px clamp(12px, 1.5vw, 20px);
     list-style: none;
     padding: 0;
     margin: 0;
@@ -75,8 +67,6 @@ export const SkillItem = styled.li`
     align-items: center;
     min-width: 0;
     gap: 7px;
-    padding: 6px 10px;
-    border: 1px solid #ffffff26;
     color: #fff;
     font-family: var(--font-family-text);
     font-size: var(--text-base);

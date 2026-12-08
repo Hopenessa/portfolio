@@ -25,7 +25,7 @@ import {
     CardText,
     CardLinks,
     CardLink,
-    ImageLink, CardRole, CardHighlight, ProjectDetails, StudyText, ProjectDialog, DialogHeader, DialogClose
+    ImageLink, CardHighlight, ProjectDetails, StudyText, ProjectDialog, DialogHeader, DialogClose
 } from "./Card.styles.ts";
 
 import {Icon} from "../../sprites/Icon.tsx";
@@ -58,9 +58,14 @@ export const Card = ({
 
             <CardBody>
                 <CardTitle id={`${id}-title`}>{title}</CardTitle>
-                <CardRole>Design & Development</CardRole>
                 <CardHighlight>{highlight}</CardHighlight>
-                <ProjectDetails type="button" aria-haspopup="dialog" aria-label={`Explore ${title}`} onClick={() => setDetailsOpen(true)}>Explore the project →</ProjectDetails>
+                <ProjectDetails type="button" aria-haspopup="dialog" aria-label={`Project details for ${title}`} onClick={() => setDetailsOpen(true)}>
+                    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 9h18M7 13h.5m3 0H17M7 16h.5m3 0H15" />
+                    </svg>
+                    <span>Project details</span>
+                </ProjectDetails>
 
                 <CardLinks>
                     <CardLink href={liveUrl} target="_blank" rel="noopener noreferrer">
@@ -106,7 +111,6 @@ function ProjectOverview({title, description, caseStudy, techStack, onClose}: Pi
                 <CardTitle id={titleId}>{title}</CardTitle>
                 <DialogClose type="button" onClick={onClose} aria-label="Close project details" autoFocus>×</DialogClose>
             </DialogHeader>
-            <CardRole>Design & Development</CardRole>
             <CardText>{description}</CardText>
             <StudyText><strong>The brief</strong>{caseStudy.challenge}</StudyText>
             <StudyText><strong>My contribution</strong>{caseStudy.work}</StudyText>

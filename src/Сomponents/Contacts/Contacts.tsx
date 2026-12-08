@@ -85,7 +85,7 @@ export default function Contacts(): JSX.Element {
             <Container>
                     <FlexWrapper $direction="column">
                         <ContactsTitle tabIndex={-1} data-section-focus>Contact me</ContactsTitle>
-                        <ContactsIntro>Have a project in mind? I’d love to hear about it. Use the form below or message me on Telegram, Instagram, or WhatsApp — whichever works best for you.</ContactsIntro>
+                        <ContactsIntro>Tell me what you’re making and what you’d like your website to do. A rough idea is enough to start.</ContactsIntro>
                         <ContactsLinks>
                             {icons.map(({id, url, label}) => (
                                 <ContactsItem key={id}>
