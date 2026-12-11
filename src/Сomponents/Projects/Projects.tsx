@@ -15,8 +15,8 @@ const projects = [
         highlight: "Clients can request a tattoo session online. The studio can manage appointments from a private dashboard or through Telegram.",
         caseStudy: {
             challenge: "Show Grace Darling’s gothic tattoo work and make it easy to request a consultation or a session.",
-            work: "Designed the responsive site and a zoomable gallery with keyboard navigation. Built the booking API, a private dashboard, and a Telegram bot.",
-            result: "Clients can request a session or consultation through the booking form. The dashboard holds the full schedule. In Telegram, the studio gets notifications and reminders and can confirm, reschedule, or cancel appointments."
+            work: "Designed the responsive site and a zoomable, keyboard-friendly gallery. Built the booking API, a private dashboard, and a Telegram bot. Added Studio Updates with photo uploads, drafts, and links inside posts.",
+            result: "Clients can request a session or consultation online. The studio manages its schedule in the dashboard and can confirm, reschedule, or cancel appointments in Telegram. The owner can also publish, edit, or hide studio news and promotions without a developer."
         },
         description: "Clients can go from browsing Grace Darling's tattoo work to requesting an appointment on the same site.",
         techStack: "React, TypeScript, styled-components, Vite, Node.js, SQLite, Telegram Bot API, Cloudflare Turnstile, Nginx.",

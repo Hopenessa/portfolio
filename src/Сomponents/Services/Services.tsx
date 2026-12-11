@@ -33,7 +33,7 @@ const serviceGroups = [
             },
             {
                 title: "Dashboards & integrations",
-                description: "Custom admin dashboards and Telegram bots that help your team handle everyday work, like reviewing requests or updating statuses, without opening the dashboard every time.",
+                description: "Publish news or offers and manage enquiries in a private dashboard. A Telegram bot can send reminders and let your team update bookings without opening the dashboard.",
             },
             {
                 title: "Search setup & technical SEO",
